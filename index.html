@@ -227,7 +227,7 @@
           </h2>
 
           <p class="text-sm sm:text-[15px] text-espressoSuave leading-relaxed">
-            Diciembre suele ir demasiado rápido. Cada día se abrirá una nueva ventana con una reflexión, un micro-reto o una cápsula del podcast. Empieza hoy en el <strong class="font-semibold text-vino">Día 1</strong> activando tu mantra y guarda tu llave para desbloquear tu regalo final el <strong class="font-semibold text-vino">24 de diciembre</strong>.
+            Diciembre suele ir demasiado rápido. Cada día se abrirá una nueva ventana con una reflexión, un micro-reto o una cápsula del podcast. Empieza hoy en el <strong class="font-semibold text-vino">Día 1</strong> activando tu mantra y guarda tu llave para abrir tu regalo final el <strong class="font-semibold text-vino">24 de diciembre</strong>.
           </p>
         </div>
 
@@ -397,7 +397,7 @@
       onclick="event.stopPropagation()"
     >
       <span class="text-xs uppercase tracking-widest text-vino font-semibold">Configuración de Creadora</span>
-      <h3 class="font-editorial text-2xl font-semibold text-espresso mt-1 mb-2">Enlace de la Agenda 2027 (Día 24)</h3>
+      <h3 class="font-editorial text-2xl font-semibold text-espresso mt-1 mb-2">Enlace del Regalo Final (Día 24)</h3>
       <p class="text-xs text-espressoSuave leading-relaxed mb-4">
         Aquí puedes definir a qué enlace llevará el regalo del 24 de diciembre. Por defecto apunta a <code>agenda_2027.html</code> en tu misma carpeta.
       </p>
@@ -435,7 +435,7 @@
         categoryLabel: 'RITUAL DE APERTURA',
         title: 'Inaugura tu diciembre con un mantra',
         reflection:
-          'Antes de que empiecen las prisas, los compromisos y el ruido de fin de año, regálate dos minutos para elegir la frase que te va a sostener durante estos 24 días. Cuando actives tu mantra, recibirás tu Código Llave personal: guárdalo con cariño porque lo necesitarás el 24 de diciembre para abrir tu regalo final.',
+          'Antes de que empiecen las prisas, los compromisos y el ruido de fin de año, regálate dos minutos para elegir la frase que te va a sostener durante estos 24 días. Cuando actives tu mantra, recibirás tu Código Llave personal: guarda este código, lo necesitarás el 24 de diciembre para abrir tu regalo final que te acompañará durante 2027.',
         suggestions: [
           'Elijo la calma antes que la prisa',
           'Me hablo con la misma ternura que a quien más quiero',
@@ -640,7 +640,7 @@
         categoryLabel: 'VÍSPERA DEL REGALO',
         title: 'Ten lista tu llave del Día 1',
         reflection:
-          'Mañana se abre la ventana 24. Asegúrate de tener a la mano tu Código Llave del Día 1 para desbloquear tu regalo final.',
+          'Mañana se abre la ventana 24. Guarda este código, lo necesitarás el 24 de diciembre para abrir tu regalo final que te acompañará durante 2027.',
         prompt: '¿Con qué sensación llegas al final de este recorrido?',
       },
       {
@@ -851,7 +851,7 @@
                 <span class="block text-xs ${
                   isGift24 ? 'text-espresso font-medium' : 'text-espressoSuave/80'
                 } leading-snug">
-                  ${isGift24 ? 'Tu Agenda 2027 • Próximamente' : 'Sorpresa del día • Próximamente'}
+                  ${isGift24 ? 'Sorpresa de Nochebuena • Próximamente' : 'Sorpresa del día • Próximamente'}
                 </span>
               </div>
             </button>
@@ -927,7 +927,7 @@
 
     function handleLockedClick(dayNum) {
       if (dayNum === 24) {
-        showToast('El regalo final se abrirá el 24 de diciembre con tu llave del Día 1', '🔒');
+        showToast('Guarda este código, lo necesitarás el 24 de diciembre para abrir tu regalo final que te acompañará durante 2027', '🔒');
       } else {
         showToast(`Esta ventana se abrirá el ${dayNum} de diciembre`, '🔒');
       }
@@ -1040,7 +1040,7 @@
             </div>
 
             <p class="text-xs text-crema/90 leading-relaxed max-w-md mx-auto">
-              Guarda este código: lo necesitarás el <strong class="text-crema">24 de diciembre</strong> para abrir tu regalo final (<strong class="text-crema">Tu Ritual &amp; Agenda Digital 2027</strong>).
+              Guarda este código, lo necesitarás el <strong class="text-crema">24 de diciembre</strong> para abrir tu regalo final que te acompañará durante <strong class="text-crema">2027</strong>.
             </p>
           </div>
         `;
@@ -1121,8 +1121,8 @@
                 <p class="text-xs sm:text-sm text-espressoSuave max-w-md mx-auto mt-1 leading-relaxed">
                   ${
                     name
-                      ? `${escapeHtml(name)}, escribe o pega el código que recibiste al activar tu mantra de diciembre para abrir tu regalo.`
-                      : 'Escribe o pega el código que recibiste al activar tu mantra de diciembre para abrir tu regalo.'
+                      ? `${escapeHtml(name)}, escribe o pega el código que recibiste al activar tu mantra de diciembre para abrir tu regalo final que te acompañará durante 2027.`
+                      : 'Escribe o pega el código que recibiste al activar tu mantra de diciembre para abrir tu regalo final que te acompañará durante 2027.'
                   }
                 </p>
               </div>
@@ -1139,7 +1139,7 @@
                   onclick="validateAndUnlockDay24()"
                   class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs sm:text-sm font-medium shadow-sm transition"
                 >
-                  <span>Desbloquear mi Agenda 2027</span>
+                  <span>Abrir mi regalo final</span>
                   <span>✦</span>
                 </button>
               </div>
@@ -1400,4 +1400,5 @@
   </script>
 </body>
 </html>
+
 
