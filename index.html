@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por suerte me tengo a mí — Adviento 2026 • 24 días para volver a ti</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F4F1EC',
+            piedra: '#E7E1D8',
+            borde: '#DDD6CC',
+            espresso: '#2A211F',
+            espressoSuave: '#3D2E2B',
+            muted: '#6E5D59',
+            vino: '#581212',
+            vinoHover: '#460D0D',
+            dorado: '#B69666',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fondo papel crema cálido con textura de grano muy sutil */
+    body {
+      background-color: #F4F1EC;
+      background-image:
+        radial-gradient(rgba(88, 18, 18, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(42, 33, 31, 0.025) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: #2A211F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Barra de desplazamiento minimalista */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC6BA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #581212;
+    }
+
+    /* Animaciones suaves para tarjetas y modal */
+    .door-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .door-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .modal-backdrop {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .modal-card {
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #581212;
+      box-shadow: 0 0 0 3px rgba(88, 18, 18, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-vino/15 selection:text-espresso">
+
+  <!-- ======================================================================= -->
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST)                                           -->
+  <!-- ======================================================================= -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-vinoHover text-crema px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm flex items-center gap-2.5 border border-dorado/30">
+      <span id="toast-icon" class="text-dorado">✦</span>
+      <span id="toast-message">Guardado automáticamente</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- BANNER SUPERIOR DE MODO VISTA PREVIA (CREADORA)                         -->
+  <!-- ======================================================================= -->
+  <div id="creator-banner" class="hidden bg-vinoHover text-crema px-4 py-2.5 text-xs border-b border-dorado/30">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <span class="px-2.5 py-0.5 rounded-full bg-dorado text-espresso font-semibold text-[10px] uppercase tracking-wider">
+          Modo Vista Previa
+        </span>
+        <span class="text-crema/90">
+          Las 24 casillas están desbloqueadas para que las revises hoy antes de publicar.
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="openAgendaLinkModal()"
+          class="px-3 py-1 rounded-full bg-crema/10 hover:bg-crema/20 text-crema border border-crema/25 transition"
+        >
+          Link Agenda Día 24
+        </button>
+        <button
+          type="button"
+          onclick="toggleCreatorMode()"
+          class="px-3 py-1 rounded-full bg-crema hover:bg-piedra text-vino font-semibold transition"
+        >
+          Salir Vista Previa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- CABECERA EDITORIAL FIJA                                                 -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-crema/95 backdrop-blur-md border-b border-borde">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div>
+        <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-vino font-semibold">
+          POR SUERTE ME TENGO A MÍ
+        </span>
+        <h1 class="font-editorial text-xl sm:text-2xl font-semibold text-espresso leading-tight">
+          Adviento 2026 • <span class="italic font-normal text-vino">24 días para volver a ti</span>
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Contador compacto en cabecera -->
+        <span id="header-progress-pill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-piedra/80 border border-borde text-xs text-espressoSuave font-medium">
+          <span class="text-vino">✦</span>
+          <span id="header-progress-text">0 / 24 abiertas</span>
+        </span>
+
+        <!-- Botón discreto Modo Vista Previa (Creadora) -->
+        <button
+          id="creator-toggle-btn"
+          type="button"
+          onclick="toggleCreatorMode()"
+          class="px-3 py-1.5 rounded-full border border-borde bg-crema hover:border-vino text-[11px] text-muted hover:text-vino transition"
+        >
+          Modo Vista Previa (Creadora)
+        </button>
+      </div>
+    </div>
+
+    <!-- Cinta persistente con el Mantra activado y el Código Llave -->
+    <div id="mantra-ribbon" class="hidden bg-vino text-crema border-t border-vinoHover px-4 sm:px-6 py-2">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-dorado shrink-0">✦</span>
+          <span class="text-[10px] uppercase tracking-widest text-piedra/90 shrink-0">Tu mantra de diciembre:</span>
+          <span id="ribbon-mantra-text" class="font-editorial italic text-sm sm:text-base text-crema truncate"></span>
+        </div>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <span class="text-[10px] uppercase tracking-wider text-piedra/85 hidden sm:inline">Llave 24 Dic:</span>
+          <code id="ribbon-mantra-code" class="px-2.5 py-0.5 rounded-full bg-crema text-vino font-mono font-semibold text-[11px]"></code>
+          <button
+            type="button"
+            onclick="copyMantraKey()"
+            class="px-2.5 py-0.5 rounded-full bg-dorado/25 hover:bg-dorado/40 text-crema text-[11px] border border-dorado/40 transition"
+          >
+            Copiar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de progreso de diciembre -->
+    <div class="w-full h-1 bg-piedra">
+      <div id="progress-bar" class="h-full bg-vino transition-all duration-500" style="width: 4%;"></div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTENIDO PRINCIPAL                                                     -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-11">
+
+    <!-- TARJETA DE BIENVENIDA Y PERSONALIZACIÓN CON NOMBRE -->
+    <section class="bg-piedra/75 border border-borde rounded-3xl p-6 sm:p-9 mb-8 sm:mb-10 shadow-2xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Columna izquierda: Saludo editorial -->
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-vino text-crema text-xs font-medium">
+            <span class="text-dorado">✦</span>
+            <span>Ritual diario de diciembre • 24 días</span>
+          </div>
+
+          <h2 id="welcome-heading" class="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-semibold text-espresso leading-[1.12]">
+            Hola, regálate <span class="italic font-normal text-vino">dos minutos al día</span> para volver a ti.
+          </h2>
+
+          <p class="text-sm sm:text-[15px] text-espressoSuave leading-relaxed">
+            Diciembre suele ir demasiado rápido. Cada día se abrirá una nueva ventana con una reflexión, un micro-reto o una cápsula del podcast. Empieza hoy en el <strong class="font-semibold text-vino">Día 1</strong> activando tu mantra y guarda tu llave para desbloquear tu regalo final el <strong class="font-semibold text-vino">24 de diciembre</strong>.
+          </p>
+        </div>
+
+        <!-- Columna derecha: Personalización de nombre + Estado del recorrido -->
+        <div class="lg:col-span-5 space-y-3.5">
+          <!-- Campo elegante para personalizar con su nombre -->
+          <div class="bg-crema border border-borde rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="user-name-input" class="text-xs uppercase tracking-widest text-vino font-semibold">
+                Personaliza tu espacio
+              </label>
+              <span id="name-saved-badge" class="text-[11px] text-muted">Guardado automático</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                id="user-name-input"
+                type="text"
+                maxlength="40"
+                placeholder="¿Cómo te llamas?"
+                oninput="handleNameInput(this.value)"
+                class="w-full bg-piedra/40 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-muted/65"
+              />
+            </div>
+            <p class="text-[11px] text-muted mt-1.5">
+              Tu nombre personalizará tus mensajes y tu tarjeta del mantra de diciembre.
+            </p>
+          </div>
+
+          <!-- Resumen de progreso y fecha actual -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-crema border border-borde rounded-2xl px-4 py-3">
+              <span class="block text-[10px] uppercase tracking-wider text-muted">Tu avance</span>
+              <span id="progress-counter-text" class="font-editorial text-xl font-semibold text-espresso">
+                0 de 24 abiertas
+              </span>
+            </div>
+            <div class="bg-crema border border-borde rounded-2xl px-4 py-3">
+              <span class="block text-[10px] uppercase tracking-wider text-muted">Hoy en calendario</span>
+              <span id="date-status-text" class="font-editorial text-xl font-semibold text-vino">
+                1 de Diciembre
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUADRÍCULA RESPONSIVA DE LAS 24 VENTANAS -->
+    <section aria-label="Calendario de Adviento de 24 días">
+      <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <!-- Generado dinámicamente por JavaScript -->
+      </div>
+    </section>
+
+    <!-- NOTA INFORMATIVA DE GUARDADO PRIVADO Y SPOTIFY -->
+    <section class="mt-10 bg-piedra/65 border border-borde rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <h3 class="font-editorial text-xl font-semibold text-espresso">Tu refugio guardado en este dispositivo</h3>
+        <p class="text-xs text-espressoSuave mt-0.5 leading-relaxed">
+          Tus respuestas, tu nombre, tu mantra y tu código llave se guardan automáticamente en este navegador. Tip: guarda esta página en la pantalla de inicio de tu celular para volver cada día.
+        </p>
+      </div>
+      <a
+        href="https://open.spotify.com/search/Por%20suerte%20me%20tengo%20a%20m%C3%AD"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium transition shadow-2xs"
+      >
+        <span class="w-2 h-2 rounded-full bg-dorado"></span>
+        <span>Escuchar en Spotify ↗</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- PIE DE PÁGINA                                                           -->
+  <!-- ======================================================================= -->
+  <footer class="border-t border-borde bg-piedra/50 py-7 px-4 sm:px-6 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-editorial text-lg font-semibold text-espresso">Por suerte me tengo a mí</p>
+        <p class="text-xs text-muted">Adviento 2026 • <span class="italic">24 días para volver a ti.</span></p>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCreatorMode()"
+        class="text-[11px] text-muted hover:text-vino underline underline-offset-4 transition"
+      >
+        Modo Vista Previa (Creadora)
+      </button>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL INTERACTIVO DE CADA DÍA                                           -->
+  <!-- ======================================================================= -->
+  <div
+    id="day-modal"
+    class="fixed inset-0 z-40 bg-espresso/55 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto modal-backdrop"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div
+      class="bg-crema border border-borde rounded-3xl max-w-xl w-full p-6 sm:p-9 shadow-2xl relative my-auto modal-card"
+      onclick="event.stopPropagation()"
+    >
+      <!-- Botón cerrar -->
+      <button
+        type="button"
+        onclick="closeDayModal()"
+        aria-label="Cerrar ventana"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-piedra hover:bg-vino hover:text-crema text-espresso flex items-center justify-center text-sm transition"
+      >
+        ✕
+      </button>
+
+      <!-- Etiqueta de fecha y categoría -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-3 pr-10">
+        <span id="modal-day-pill" class="px-3 py-1 rounded-full bg-vino text-crema text-xs font-medium">
+          Día 01 • 1 de Diciembre
+        </span>
+        <span id="modal-category-label" class="text-[11px] uppercase tracking-widest text-vino font-semibold">
+          Ritual de Apertura
+        </span>
+      </div>
+
+      <!-- Título del día -->
+      <h2 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight mb-4">
+        Título
+      </h2>
+
+      <!-- Contenido dinámico -->
+      <div id="modal-content" class="space-y-5">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Navegación entre días desbloqueados y confirmación de guardado -->
+      <div class="mt-7 pt-5 border-t border-borde flex items-center justify-between gap-2">
+        <button
+          id="modal-prev-btn"
+          type="button"
+          onclick="navigateModal(-1)"
+          class="px-3.5 sm:px-4 py-2 rounded-full border border-borde text-xs text-espressoSuave hover:text-vino hover:border-vino hover:bg-piedra/60 transition disabled:opacity-30 disabled:pointer-events-none"
+        >
+          ← Día anterior
+        </button>
+
+        <span class="text-[11px] text-muted flex items-center gap-1">
+          <span class="text-vino">✓</span>
+          <span>Guardado automáticamente</span>
+        </span>
+
+        <button
+          id="modal-next-btn"
+          type="button"
+          onclick="navigateModal(1)"
+          class="px-3.5 sm:px-4 py-2 rounded-full border border-borde text-xs text-espressoSuave hover:text-vino hover:border-vino hover:bg-piedra/60 transition disabled:opacity-30 disabled:pointer-events-none"
+        >
+          Siguiente día →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE CONFIGURACIÓN DEL ENLACE DEL DÍA 24 (PARA LA CREADORA)         -->
+  <!-- ======================================================================= -->
+  <div
+    id="link-config-modal"
+    class="fixed inset-0 z-50 bg-espresso/55 backdrop-blur-xs hidden items-center justify-center p-4"
+    onclick="closeAgendaLinkModal()"
+  >
+    <div
+      class="bg-crema border border-borde rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl"
+      onclick="event.stopPropagation()"
+    >
+      <span class="text-xs uppercase tracking-widest text-vino font-semibold">Configuración de Creadora</span>
+      <h3 class="font-editorial text-2xl font-semibold text-espresso mt-1 mb-2">Enlace de la Agenda 2027 (Día 24)</h3>
+      <p class="text-xs text-espressoSuave leading-relaxed mb-4">
+        Aquí puedes definir a qué enlace llevará el regalo del 24 de diciembre. Por defecto apunta a <code>agenda_2027.html</code> en tu misma carpeta.
+      </p>
+      <input
+        id="agenda-link-input"
+        type="url"
+        placeholder="./agenda_2027.html"
+        class="w-full bg-piedra/50 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso mb-4"
+      />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeAgendaLinkModal()" class="px-4 py-2 rounded-full text-xs text-muted hover:text-espresso">
+          Cancelar
+        </button>
+        <button type="button" onclick="saveAgendaLink()" class="px-5 py-2 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium">
+          Guardar enlace
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: DATOS EDITABLES, PERSONALIZACIÓN Y LÓGICA DEL CALENDARIO    -->
+  <!-- ======================================================================= -->
+  <script>
+    const DEFAULT_AGENDA_URL = 'agenda_2027.html';
+    const STORAGE_KEY = 'psmtam_adviento_2026_state';
+    const NAME_STORAGE_KEY = 'pstm_adviento_nombre';
+
+    /* =========================================================================
+     * CONTENIDO DE LOS 24 DÍAS (EDITABLE DÍA POR DÍA)
+     * -------------------------------------------------------------------------
+     * - Días 1, 2 y 24 están completamente diseñados y conectados entre sí.
+     * - Días 3 al 23 están listos para que los edites con calma conforme avance
+     *   diciembre. Mientras no llegue su fecha, aparecen bloqueados sin spoilers.
+     * ========================================================================= */
+    const ADVENT_DAYS = [
+      // ==================== DÍA 1 ====================
+      {
+        day: 1,
+        type: 'mantra1',
+        categoryLabel: 'RITUAL DE APERTURA',
+        title: 'Inaugura tu diciembre con un mantra',
+        reflection:
+          'Antes de que empiecen las prisas, los compromisos y el ruido de fin de año, regálate dos minutos para elegir la frase que te va a sostener durante estos 24 días. Cuando actives tu mantra, recibirás tu Código Llave personal: guárdalo con cariño porque lo necesitarás el 24 de diciembre para abrir tu regalo final.',
+        suggestions: [
+          'Elijo la calma antes que la prisa',
+          'Me hablo con la misma ternura que a quien más quiero',
+          'Suelto lo que no depende de mí',
+          'Por suerte me tengo a mí',
+        ],
+      },
+
+      // ==================== DÍA 2 ====================
+      {
+        day: 2,
+        type: 'challenge',
+        categoryLabel: 'LIMPIEZA DIGITAL',
+        title: 'Haz espacio en tu teléfono y en tu mente',
+        reflection:
+          'El desorden digital también pesa. Guardar cientos de capturas de pantalla viejas o seguir cuentas que te hacen compararte consume una energía mental que necesitas para ti.',
+        challengeTitle: 'RETO DE 5 MINUTOS',
+        challengeText:
+          'Abre tu galería y borra 20 fotos o capturas que ya no necesitas. Después, silencia o deja de seguir al menos 3 cuentas que no te aporten calma o inspiración.',
+      },
+
+      // ==================== DÍAS 3 AL 23 (EDITABLES CON EL PASO DE LOS DÍAS) ====================
+      {
+        day: 3,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Una pausa antes de responder',
+        reflection:
+          'Hoy tómate tres respiraciones profundas antes de contestar mensajes o decir que sí a un plan. Pregúntate qué necesitas realmente hoy.',
+        prompt: 'Escribe aquí una breve nota para ti hoy...',
+      },
+      {
+        day: 4,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'El arte de poner límites con amor',
+        reflection:
+          'Decir "no" a lo que te drena es decirte "sí" a tu descanso, a tu tiempo y a tu paz mental.',
+        prompt: '¿Qué límite te gustaría honrar esta semana?',
+      },
+      {
+        day: 5,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Honrar tus logros silenciosos',
+        reflection:
+          'No todos los avances hacen ruido. A veces sobrevivir a un mes difícil o mantenerte fiel a ti ya es un triunfo enorme.',
+        prompt: 'Un logro silencioso del que te sientes orgullosa/o este año...',
+      },
+      {
+        day: 6,
+        type: 'reflection',
+        categoryLabel: 'CHECK-IN DOMINICAL',
+        title: 'Primer domingo de diciembre',
+        reflection:
+          'Haz una pausa suave este domingo. Vuelve a leer tu mantra del Día 1 y observa cómo quieres habitar la semana que empieza.',
+        prompt: '¿Cómo se siente tu energía hoy?',
+      },
+      {
+        day: 7,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Un refugio de 10 minutos',
+        reflection:
+          'Prepararte tu bebida favorita y tomarla sin ver ninguna pantalla puede cambiar por completo el ritmo de tu día.',
+        prompt: '¿Cuál es ese pequeño ritual que siempre te devuelve a ti?',
+      },
+      {
+        day: 8,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Soltar la culpa al descansar',
+        reflection:
+          'El descanso no es una recompensa que te ganas cuando terminas todos tus pendientes; es un derecho básico.',
+        prompt: 'Hoy me doy permiso de...',
+      },
+      {
+        day: 9,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Una cita contigo',
+        reflection:
+          'Disfrutar de tu propia compañía es una de las formas más honestas de amor propio.',
+        prompt: '¿Qué plan a solas te gustaría regalarte este mes?',
+      },
+      {
+        day: 10,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Gratitud que se comparte',
+        reflection:
+          'Piensa en alguien que haya hecho tu 2026 más ligero, aunque haya sido con una conversación o un pequeño gesto.',
+        prompt: '¿A quién te gustaría darle las gracias hoy?',
+      },
+      {
+        day: 11,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Escuchar lo que dice tu cuerpo',
+        reflection:
+          'Tu cuerpo siempre te envía señales cuando necesita bajar la velocidad. Escúchalo con cariño.',
+        prompt: '¿Qué necesita mi cuerpo hoy?',
+      },
+      {
+        day: 12,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Mitad de diciembre',
+        reflection:
+          'Llegamos a la mitad de este calendario. Celebra estar dedicándote este espacio consciente.',
+        prompt: '¿Qué te está enseñando este cierre de año?',
+      },
+      {
+        day: 13,
+        type: 'reflection',
+        categoryLabel: 'CHECK-IN DOMINICAL',
+        title: 'Segundo domingo de diciembre',
+        reflection:
+          'Suelta la prisa colectiva de estas semanas. Tu ritmo es suficiente.',
+        prompt: 'Una palabra para guiar tu semana:',
+      },
+      {
+        day: 14,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Semillas que sí crecieron',
+        reflection:
+          'Mira hacia atrás con compasión: ¿en qué aspecto sientes que creciste más durante este año?',
+        prompt: 'Hoy reconozco que crecí en...',
+      },
+      {
+        day: 15,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Hablarle a tu yo de enero',
+        reflection:
+          'Si pudieras abrazar a la versión de ti que empezó este año, ¿qué le dirías al oído?',
+        prompt: 'Le diría...',
+      },
+      {
+        day: 16,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Cuidar tu paz en las reuniones',
+        reflection:
+          'No tienes que explicar todas tus decisiones ni cargar con expectativas ajenas en estas fechas.',
+        prompt: 'Mi recordatorio de paz para estas fiestas:',
+      },
+      {
+        day: 17,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Lo simple que lo cambia todo',
+        reflection:
+          'Una canción, un paseo sin prisa o una buena risa tienen el poder de reiniciar el ánimo.',
+        prompt: 'Tres cosas sencillas que disfrutaste esta semana:',
+      },
+      {
+        day: 18,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Soltar la idea de perfección',
+        reflection:
+          'Los cierres de año reales no son perfectos: son humanos, imperfectos y valiosos tal como son.',
+        prompt: 'Hoy suelto la exigencia de...',
+      },
+      {
+        day: 19,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'La voz con la que te hablas',
+        reflection:
+          'Haz de tu diálogo interno un lugar seguro al que siempre quieras regresar.',
+        prompt: 'Una frase amable para mí hoy:',
+      },
+      {
+        day: 20,
+        type: 'reflection',
+        categoryLabel: 'CHECK-IN DOMINICAL',
+        title: 'Último domingo antes de Nochebuena',
+        reflection:
+          'Quédate con lo que realmente importa y deja ir lo accesorio.',
+        prompt: 'Lo más importante para mí en estos días es...',
+      },
+      {
+        day: 21,
+        type: 'reflection',
+        categoryLabel: 'SOLSTICIO Y CIERRE',
+        title: 'Abrir espacio para lo nuevo',
+        reflection:
+          'Cerrar ciclos con gratitud prepara el terreno para recibir el 2027 con claridad.',
+        prompt: '¿Qué deseas invitar a tu vida en 2027?',
+      },
+      {
+        day: 22,
+        type: 'reflection',
+        categoryLabel: 'CÁPSULA DIARIA',
+        title: 'Por suerte me tengo a mí',
+        reflection:
+          'Agradécete por cada vez que te sostuviste, te levantaste y seguiste caminando contigo.',
+        prompt: 'Hoy me agradezco por...',
+      },
+      {
+        day: 23,
+        type: 'reflection',
+        categoryLabel: 'VÍSPERA DEL REGALO',
+        title: 'Ten lista tu llave del Día 1',
+        reflection:
+          'Mañana se abre la ventana 24. Asegúrate de tener a la mano tu Código Llave del Día 1 para desbloquear tu regalo final.',
+        prompt: '¿Con qué sensación llegas al final de este recorrido?',
+      },
+
+      // ==================== DÍA 24: REGALO FINAL ====================
+      {
+        day: 24,
+        type: 'gift24',
+        categoryLabel: 'EL GRAN REGALO • NOCHEBUENA',
+        title: 'Tu Ritual & Agenda Digital 2027',
+        reflection:
+          'Llegaste al 24 de diciembre. Gracias por haberte regalado este espacio cada día y por acompañar "Por suerte me tengo a mí". Como regalo de Nochebuena, aquí tienes tu Agenda Digital 2027 para cerrar este ciclo con intención, armar tu Vision Board y dar seguimiento a tus metas trimestrales.',
+      },
+    ];
+
+    // =========================================================================
+    // ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+    // =========================================================================
+    let state = loadState();
+    let creatorMode = false;
+    let activeDayInModal = null;
+    let toastTimer = null;
+
+    function loadState() {
+      const savedName = localStorage.getItem(NAME_STORAGE_KEY) || '';
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            userName: savedName,
+            openedDays: [],
+            completedChallenges: {},
+            notes: {},
+            mantraText: '',
+            mantraKey: '',
+            gift24Unlocked: false,
+            customAgendaUrl: '',
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          userName: savedName || parsed.userName || '',
+          openedDays: Array.isArray(parsed.openedDays) ? parsed.openedDays : [],
+          completedChallenges: parsed.completedChallenges || {},
+          notes: parsed.notes || {},
+          mantraText: parsed.mantraText || '',
+          mantraKey: parsed.mantraKey || '',
+          gift24Unlocked: Boolean(parsed.gift24Unlocked),
+          customAgendaUrl: parsed.customAgendaUrl || '',
+        };
+      } catch (e) {
+        return {
+          userName: savedName,
+          openedDays: [],
+          completedChallenges: {},
+          notes: {},
+          mantraText: '',
+          mantraKey: '',
+          gift24Unlocked: false,
+          customAgendaUrl: '',
+        };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(NAME_STORAGE_KEY, state.userName || '');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Error guardando datos en localStorage:', e);
+      }
+    }
+
+    function showToast(message, icon = '✦') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // =========================================================================
+    // PERSONALIZACIÓN CON EL NOMBRE DEL USUARIO
+    // =========================================================================
+    function handleNameInput(value) {
+      state.userName = value;
+      saveState();
+      updatePersonalizedGreeting();
+
+      const badge = document.getElementById('name-saved-badge');
+      if (badge) {
+        badge.textContent = value.trim() ? 'Nombre guardado ✓' : 'Guardado automático';
+      }
+    }
+
+    function getCleanName() {
+      return (state.userName || '').trim();
+    }
+
+    function updatePersonalizedGreeting() {
+      const heading = document.getElementById('welcome-heading');
+      if (!heading) return;
+      const name = getCleanName();
+
+      if (name) {
+        heading.innerHTML = `Hola, <span class="italic font-normal text-vino">${escapeHtml(name)}</span>, regálate dos minutos al día para volver a ti.`;
+      } else {
+        heading.innerHTML = `Hola, regálate <span class="italic font-normal text-vino">dos minutos al día</span> para volver a ti.`;
+      }
+    }
+
+    // =========================================================================
+    // LÓGICA DE FECHAS REALES (DICIEMBRE 2026) Y MODO VISTA PREVIA
+    // =========================================================================
+    function getMaxUnlockedDayByDate() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth(); // 11 = Diciembre
+      const dayOfMonth = now.getDate();
+
+      if (year === 2026 && month === 11) {
+        return Math.min(24, Math.max(1, dayOfMonth));
+      }
+      if (year > 2026) {
+        return 24;
+      }
+      // Antes de diciembre 2026: permite abrir el Día 1
+      return 1;
+    }
+
+    function isDayUnlocked(dayNum) {
+      if (creatorMode) return true;
+      return dayNum <= getMaxUnlockedDayByDate();
+    }
+
+    function toggleCreatorMode() {
+      creatorMode = !creatorMode;
+      const banner = document.getElementById('creator-banner');
+      const btn = document.getElementById('creator-toggle-btn');
+
+      if (creatorMode) {
+        banner.classList.remove('hidden');
+        btn.textContent = 'Salir Vista Previa';
+        btn.classList.add('bg-vino', 'text-crema', 'border-vino');
+        btn.classList.remove('bg-crema', 'text-muted');
+        showToast('Modo Vista Previa activado: las 24 ventanas están abiertas', '✦');
+      } else {
+        banner.classList.add('hidden');
+        btn.textContent = 'Modo Vista Previa (Creadora)';
+        btn.classList.remove('bg-vino', 'text-crema', 'border-vino');
+        btn.classList.add('bg-crema', 'text-muted');
+        showToast('Volviste a la vista en tiempo real', '✦');
+      }
+
+      renderCalendarGrid();
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE LAS 24 VENTANAS (SIN SPOILERS EN DÍAS FUTUROS)
+    // =========================================================================
+    function renderCalendarGrid() {
+      const grid = document.getElementById('calendar-grid');
+      const maxDateDay = getMaxUnlockedDayByDate();
+      const openedCount = state.openedDays.length;
+
+      // Actualizar contadores y barra de progreso
+      document.getElementById('progress-counter-text').textContent = `${openedCount} de 24 abiertas`;
+      document.getElementById('header-progress-text').textContent = `${openedCount} / 24 abiertas`;
+      document.getElementById('date-status-text').textContent = creatorMode
+        ? 'Vista Previa (24)'
+        : `${maxDateDay} de Diciembre`;
+
+      const pct = Math.max(4, Math.round((openedCount / 24) * 100));
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      grid.innerHTML = ADVENT_DAYS.map((item) => {
+        const unlocked = isDayUnlocked(item.day);
+        const isOpened = state.openedDays.includes(item.day);
+        const isToday = !creatorMode && item.day === maxDateDay;
+        const isGift24 = item.day === 24;
+        const paddedDay = String(item.day).padStart(2, '0');
+
+        // 1. VENTANA BLOQUEADA (Días futuros — CERO SPOILERS)
+        if (!unlocked) {
+          return `
+            <button
+              type="button"
+              onclick="handleLockedClick(${item.day})"
+              class="door-card relative rounded-3xl border ${
+                isGift24 ? 'border-vino/40 bg-piedra' : 'border-borde bg-piedra/75'
+              } p-4 sm:p-5 text-left flex flex-col justify-between min-h-[148px] sm:min-h-[162px] opacity-90 hover:opacity-100 cursor-pointer"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-editorial text-2xl sm:text-3xl font-semibold ${
+                  isGift24 ? 'text-vino' : 'text-espressoSuave/80'
+                }">
+                  ${paddedDay}
+                </span>
+                <span class="w-7 h-7 rounded-full bg-crema border border-borde flex items-center justify-center ${
+                  isGift24 ? 'text-vino' : 'text-muted'
+                }">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="mt-4">
+                <span class="block text-[10px] uppercase tracking-wider ${
+                  isGift24 ? 'text-vino font-semibold' : 'text-muted'
+                } mb-0.5">
+                  ${isGift24 ? 'Regalo final • 24 de diciembre' : `${item.day} de diciembre`}
+                </span>
+                <span class="block text-xs ${
+                  isGift24 ? 'text-espresso font-medium' : 'text-espressoSuave/80'
+                } leading-snug">
+                  ${isGift24 ? 'Tu Agenda 2027 • Próximamente' : 'Sorpresa del día • Próximamente'}
+                </span>
+              </div>
+            </button>
+          `;
+        }
+
+        // 2. VENTANA 24 DESBLOQUEADA (TARJETA PROTAGONISTA BORGOÑA)
+        if (isGift24) {
+          return `
+            <button
+              type="button"
+              onclick="handleOpenDay(${item.day})"
+              class="door-card relative rounded-3xl border border-vinoHover bg-vino hover:bg-vinoHover text-crema p-4 sm:p-5 text-left flex flex-col justify-between min-h-[148px] sm:min-h-[162px] cursor-pointer shadow-md"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="font-editorial text-2xl sm:text-3xl font-semibold text-crema">
+                  ${paddedDay}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-dorado text-espresso text-[10px] font-semibold uppercase tracking-wider">
+                  Regalo
+                </span>
+              </div>
+
+              <div class="mt-4">
+                <span class="block text-[10px] uppercase tracking-wider text-piedra/90 font-semibold mb-1">
+                  ✦ 24 de diciembre
+                </span>
+                <p class="font-editorial italic text-base sm:text-lg font-medium text-crema leading-snug line-clamp-2">
+                  ${escapeHtml(item.title)}
+                </p>
+              </div>
+            </button>
+          `;
+        }
+
+        // 3. VENTANAS DESBLOQUEADAS (1 AL 23)
+        const cardSurface = isOpened
+          ? 'border-borde bg-crema hover:border-vino'
+          : 'border-vino/60 bg-piedra/90 hover:border-vino shadow-xs';
+
+        return `
+          <button
+            type="button"
+            onclick="handleOpenDay(${item.day})"
+            class="door-card relative rounded-3xl border ${cardSurface} p-4 sm:p-5 text-left flex flex-col justify-between min-h-[148px] sm:min-h-[162px] cursor-pointer group"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="font-editorial text-2xl sm:text-3xl font-semibold text-vino group-hover:text-vinoHover transition">
+                ${paddedDay}
+              </span>
+
+              ${
+                isToday
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-vino text-crema text-[10px] font-semibold uppercase tracking-wider">Hoy</span>`
+                  : isOpened
+                  ? `<span class="w-6 h-6 rounded-full bg-vino text-crema flex items-center justify-center text-xs" title="Ventana abierta">✓</span>`
+                  : `<span class="w-2.5 h-2.5 rounded-full bg-vino animate-pulse" title="Lista para abrir"></span>`
+              }
+            </div>
+
+            <div class="mt-4">
+              <span class="block text-[10px] uppercase tracking-wider ${
+                isOpened ? 'text-muted' : 'text-vino font-semibold'
+              } mb-1">
+                ${isOpened ? 'Abierta' : 'Disponible'}
+              </span>
+              <p class="font-editorial text-base sm:text-lg font-semibold text-espresso leading-snug line-clamp-2 group-hover:text-vino transition">
+                ${escapeHtml(item.title)}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleLockedClick(dayNum) {
+      if (dayNum === 24) {
+        showToast('El regalo final se abrirá el 24 de diciembre con tu llave del Día 1', '🔒');
+      } else {
+        showToast(`Esta ventana se abrirá el ${dayNum} de diciembre`, '🔒');
+      }
+    }
+
+    function handleOpenDay(dayNum) {
+      if (!isDayUnlocked(dayNum)) {
+        handleLockedClick(dayNum);
+        return;
+      }
+
+      if (!state.openedDays.includes(dayNum)) {
+        state.openedDays.push(dayNum);
+        saveState();
+        renderCalendarGrid();
+      }
+
+      renderDayModal(dayNum);
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL MODAL INTERACTIVO DE CADA DÍA
+    // =========================================================================
+    function renderDayModal(dayNum) {
+      const item = ADVENT_DAYS.find((d) => d.day === dayNum);
+      if (!item) return;
+
+      activeDayInModal = dayNum;
+      const name = getCleanName();
+      const paddedDay = String(dayNum).padStart(2, '0');
+
+      document.getElementById('modal-day-pill').textContent = `Día ${paddedDay} • ${dayNum} de Diciembre`;
+      document.getElementById('modal-category-label').textContent = item.categoryLabel;
+      document.getElementById('modal-title').textContent = item.title;
+
+      // Saludo personalizado sutil dentro del modal si el usuario escribió su nombre
+      const greetingHtml = name
+        ? `<p class="font-editorial italic text-xl text-vino mb-1">Para ti, ${escapeHtml(name)}:</p>`
+        : '';
+
+      let interactiveBlockHtml = '';
+
+      // ---------------- DÍA 1: MANTRA PERSONAL Y CÓDIGO LLAVE ----------------
+      if (item.type === 'mantra1') {
+        const hasKey = Boolean(state.mantraKey);
+
+        interactiveBlockHtml = `
+          <div class="bg-piedra/70 border border-borde rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <label for="mantra-input" class="block font-editorial text-xl font-semibold text-espresso mb-1.5">
+                Escribe tu mantra personal <span class="italic font-normal text-vino">para diciembre</span>
+              </label>
+              <input
+                id="mantra-input"
+                type="text"
+                maxlength="90"
+                value="${escapeHtml(state.mantraText)}"
+                placeholder="Ej. Elijo la calma antes que la prisa..."
+                class="w-full bg-crema border border-borde rounded-xl px-4 py-3 text-sm sm:text-base text-espresso placeholder:text-muted/60"
+              />
+            </div>
+
+            <!-- 4 Sugerencias rápidas clicables -->
+            <div>
+              <span class="block text-[11px] text-muted mb-2">O elige una de estas sugerencias para inspirarte:</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.suggestions
+                  .map(
+                    (sug) => `
+                    <button
+                      type="button"
+                      onclick="applyMantraSuggestion('${escapeHtml(sug)}')"
+                      class="px-3 py-1.5 rounded-full bg-crema border border-borde hover:border-vino hover:text-vino text-xs text-espresso transition text-left"
+                    >
+                      “${escapeHtml(sug)}”
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="activateMantraAndGenerateKey()"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs sm:text-sm font-medium shadow-xs transition"
+            >
+              <span>✦</span>
+              <span>${hasKey ? 'Actualizar mantra y ver mi código' : 'Activar mi mantra y revelar mi código'}</span>
+            </button>
+          </div>
+
+          <!-- Tarjeta editorial color vino tinto con el Código Llave -->
+          <div id="mantra-revealed-card" class="${hasKey ? '' : 'hidden'} bg-vino text-crema border border-vinoHover rounded-2xl p-5 sm:p-6 text-center space-y-3 shadow-md">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-dorado/20 text-dorado text-[10px] font-semibold uppercase tracking-widest border border-dorado/35">
+              ${name ? `Mantra activado de ${escapeHtml(name)}` : 'Mantra activado • Llave guardada'}
+            </span>
+
+            <p class="font-editorial italic text-2xl sm:text-3xl text-crema leading-snug">
+              “${escapeHtml(state.mantraText)}”
+            </p>
+
+            <div class="bg-crema text-espresso rounded-xl p-3.5 max-w-xs mx-auto shadow-xs">
+              <span class="block text-[10px] uppercase tracking-wider text-muted mb-1">Tu Código Llave para el 24 de Dic</span>
+              <div class="flex items-center justify-center gap-2">
+                <code class="text-base sm:text-lg font-mono font-bold tracking-wider text-vino select-all">
+                  ${escapeHtml(state.mantraKey)}
+                </code>
+                <button
+                  type="button"
+                  onclick="copyMantraKey()"
+                  class="px-2.5 py-1 rounded-full bg-vino hover:bg-vinoHover text-crema text-[11px] font-medium transition"
+                >
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <p class="text-xs text-crema/90 leading-relaxed max-w-md mx-auto">
+              Guarda este código: lo necesitarás el <strong class="text-crema">24 de diciembre</strong> para abrir tu regalo final (<strong class="text-crema">Tu Ritual &amp; Agenda Digital 2027</strong>).
+            </p>
+          </div>
+        `;
+      }
+
+      // ---------------- DÍA 2: LIMPIEZA DIGITAL + RETO DE 5 MINUTOS ----------------
+      else if (item.type === 'challenge') {
+        const isDone = Boolean(state.completedChallenges[dayNum]);
+
+        interactiveBlockHtml = `
+          <div class="bg-piedra/80 border border-borde rounded-2xl p-5 space-y-2.5">
+            <span class="block text-[11px] uppercase tracking-widest text-vino font-semibold">
+              ${escapeHtml(item.challengeTitle)}
+            </span>
+            <p class="text-sm sm:text-[15px] text-espresso leading-relaxed">
+              ${escapeHtml(item.challengeText)}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleChallengeState(${dayNum})"
+            class="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl border ${
+              isDone
+                ? 'bg-vino text-crema border-vinoHover shadow-xs'
+                : 'bg-piedra/65 hover:bg-piedra text-espresso border-borde hover:border-vino'
+            } text-xs sm:text-sm font-medium transition"
+          >
+            <span class="w-5 h-5 rounded-md border flex items-center justify-center ${
+              isDone ? 'bg-crema border-crema text-vino font-bold' : 'border-muted/60 bg-crema'
+            }">
+              ${isDone ? '✓' : ''}
+            </span>
+            <span>
+              ${
+                isDone
+                  ? name
+                    ? `Reto completado, ${escapeHtml(name)} • Qué ligereza`
+                    : 'Reto completado • Qué ligereza'
+                  : 'Marcar reto como completado'
+              }
+            </span>
+          </button>
+        `;
+      }
+
+      // ---------------- DÍAS 3 AL 23: REFLEXIÓN EDITABLE ----------------
+      else if (item.type === 'reflection') {
+        const noteText = state.notes[dayNum] || '';
+        interactiveBlockHtml = `
+          <div class="bg-piedra/70 border border-borde rounded-2xl p-4 sm:p-5">
+            <label for="day-reflection-note" class="block text-xs uppercase tracking-wider text-vino font-semibold mb-2">
+              ${name ? `Tu espacio íntimo hoy, ${escapeHtml(name)}` : 'Tu espacio íntimo de hoy'}
+            </label>
+            <textarea
+              id="day-reflection-note"
+              rows="3"
+              placeholder="${escapeHtml(item.prompt || 'Escribe aquí tu reflexión...')}"
+              oninput="saveNoteForDay(${dayNum}, this.value)"
+              class="w-full bg-crema border border-borde rounded-xl p-3.5 text-sm text-espresso leading-relaxed placeholder:text-muted/60 resize-y"
+            >${escapeHtml(noteText)}</textarea>
+          </div>
+        `;
+      }
+
+      // ---------------- DÍA 24: REGALO FINAL CON CERRADURA POR CÓDIGO ----------------
+      else if (item.type === 'gift24') {
+        const agendaHref = state.customAgendaUrl.trim() || DEFAULT_AGENDA_URL;
+        const hasSavedKey = Boolean(state.mantraKey);
+
+        if (!state.gift24Unlocked) {
+          interactiveBlockHtml = `
+            <div class="bg-piedra/85 border-2 border-vino/35 rounded-3xl p-5 sm:p-7 text-center space-y-4">
+              <div class="w-11 h-11 rounded-full bg-vino text-crema flex items-center justify-center mx-auto shadow-xs">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.2em] text-vino font-semibold mb-1">
+                  Cerradura Simbólica • Nochebuena
+                </span>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">
+                  Ingresa tu Código Llave <span class="italic font-normal text-vino">del Día 1</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-espressoSuave max-w-md mx-auto mt-1 leading-relaxed">
+                  ${
+                    name
+                      ? `${escapeHtml(name)}, escribe o pega el código que recibiste al activar tu mantra de diciembre para abrir tu regalo.`
+                      : 'Escribe o pega el código que recibiste al activar tu mantra de diciembre para abrir tu regalo.'
+                  }
+                </p>
+              </div>
+
+              <div class="max-w-xs mx-auto space-y-2.5">
+                <input
+                  id="day24-key-input"
+                  type="text"
+                  placeholder="Ej. MANTRA-7492"
+                  class="w-full bg-crema border border-borde rounded-xl px-4 py-3 text-center font-mono text-sm uppercase tracking-wider text-espresso placeholder:text-muted/55"
+                />
+                <button
+                  type="button"
+                  onclick="validateAndUnlockDay24()"
+                  class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs sm:text-sm font-medium shadow-sm transition"
+                >
+                  <span>Desbloquear mi Agenda 2027</span>
+                  <span>✦</span>
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-borde flex flex-col items-center gap-2">
+                ${
+                  hasSavedKey
+                    ? `<button
+                        type="button"
+                        onclick="autofillAndUnlockDay24()"
+                        class="text-xs font-semibold text-vino hover:underline underline-offset-4"
+                      >
+                        Usar mi código guardado (${escapeHtml(state.mantraKey)})
+                      </button>`
+                    : `<button
+                        type="button"
+                        onclick="renderDayModal(1)"
+                        class="text-xs text-muted hover:text-vino underline underline-offset-4 transition"
+                      >
+                        ¿Aún no tienes tu código? Ve al Día 1 para activar tu mantra →
+                      </button>`
+                }
+              </div>
+            </div>
+          `;
+        } else {
+          interactiveBlockHtml = `
+            <div class="bg-vino text-crema border border-vinoHover rounded-3xl p-6 sm:p-7 text-center shadow-lg space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-dorado/20 text-dorado text-[11px] font-semibold uppercase tracking-widest border border-dorado/35">
+                ${name ? `Regalo desbloqueado para ${escapeHtml(name)}` : 'Regalo Desbloqueado • Edición 2027'}
+              </span>
+
+              ${
+                state.mantraText
+                  ? `<div class="bg-vinoHover/90 border border-crema/15 rounded-2xl px-4 py-3 max-w-md mx-auto">
+                      <span class="block text-[10px] uppercase tracking-widest text-piedra/85">El mantra que te sostuvo en diciembre</span>
+                      <p class="font-editorial italic text-xl sm:text-2xl text-crema mt-0.5">“${escapeHtml(state.mantraText)}”</p>
+                    </div>`
+                  : ''
+              }
+
+              <div>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-crema mb-2">
+                  Tu Ritual &amp; Agenda Digital 2027
+                </h3>
+                <p class="text-xs sm:text-sm text-crema/90 max-w-md mx-auto leading-relaxed">
+                  Un espacio privado para cerrar tu 2026 con gratitud, armar tu Vision Board y dar seguimiento a tus metas trimestrales de 2027.
+                </p>
+              </div>
+
+              <div>
+                <a
+                  href="${escapeHtml(agendaHref)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-crema hover:bg-piedra text-vino text-sm font-semibold shadow-md transition"
+                >
+                  <span>Abrir mi Ritual &amp; Agenda Digital 2027</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('modal-content').innerHTML = `
+        ${greetingHtml}
+        <p class="text-sm sm:text-base text-espressoSuave leading-relaxed">
+          ${escapeHtml(item.reflection)}
+        </p>
+        ${interactiveBlockHtml}
+      `;
+
+      // Estado de los botones Anterior / Siguiente
+      const prevBtn = document.getElementById('modal-prev-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+      prevBtn.disabled = dayNum <= 1 || !isDayUnlocked(dayNum - 1);
+      nextBtn.disabled = dayNum >= 24 || !isDayUnlocked(dayNum + 1);
+
+      const modal = document.getElementById('day-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function navigateModal(offset) {
+      if (!activeDayInModal) return;
+      const targetDay = activeDayInModal + offset;
+      if (targetDay >= 1 && targetDay <= 24 && isDayUnlocked(targetDay)) {
+        handleOpenDay(targetDay);
+      }
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('day-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeDayInModal = null;
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'day-modal') {
+        closeDayModal();
+      }
+    }
+
+    // =========================================================================
+    // ACCIONES DE DÍA 1 (MANTRA + CÓDIGO), DÍA 2 (RETO) Y DÍA 24 (LLAVE)
+    // =========================================================================
+    function applyMantraSuggestion(text) {
+      const input = document.getElementById('mantra-input');
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function generateNumericMantraKey() {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      return `MANTRA-${randomNum}`;
+    }
+
+    function activateMantraAndGenerateKey() {
+      const input = document.getElementById('mantra-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
+        showToast('Escribe o elige una frase para activar tu mantra', '✎');
+        input.focus();
+        return;
+      }
+
+      state.mantraText = text;
+      if (!state.mantraKey) {
+        state.mantraKey = generateNumericMantraKey();
+      }
+      saveState();
+      renderMantraRibbon();
+      renderDayModal(1);
+      showToast('Mantra activado y código llave revelado', '✦');
+    }
+
+    function copyMantraKey() {
+      if (!state.mantraKey) return;
+      const helper = document.createElement('textarea');
+      helper.value = state.mantraKey;
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Código ${state.mantraKey} copiado`, '✦');
+      } catch (e) {
+        showToast('Copia el código mostrado en pantalla', '✎');
+      }
+      document.body.removeChild(helper);
+    }
+
+    function renderMantraRibbon() {
+      const ribbon = document.getElementById('mantra-ribbon');
+      if (!ribbon) return;
+
+      if (state.mantraText && state.mantraKey) {
+        document.getElementById('ribbon-mantra-text').textContent = `“${state.mantraText}”`;
+        document.getElementById('ribbon-mantra-code').textContent = state.mantraKey;
+        ribbon.classList.remove('hidden');
+      } else {
+        ribbon.classList.add('hidden');
+      }
+    }
+
+    function toggleChallengeState(dayNum) {
+      state.completedChallenges[dayNum] = !state.completedChallenges[dayNum];
+      saveState();
+      renderDayModal(dayNum);
+      if (state.completedChallenges[dayNum]) {
+        showToast('Reto completado • Espacio liberado', '✦');
+      }
+    }
+
+    function saveNoteForDay(dayNum, value) {
+      state.notes[dayNum] = value;
+      saveState();
+    }
+
+    function autofillAndUnlockDay24() {
+      const input = document.getElementById('day24-key-input');
+      if (input && state.mantraKey) {
+        input.value = state.mantraKey;
+        validateAndUnlockDay24();
+      }
+    }
+
+    function validateAndUnlockDay24() {
+      const input = document.getElementById('day24-key-input');
+      if (!input) return;
+      const entered = input.value.trim().toUpperCase();
+
+      if (!entered) {
+        showToast('Ingresa tu Código Llave del Día 1', '🔒');
+        input.focus();
+        return;
+      }
+
+      const matchesSaved = state.mantraKey && entered === state.mantraKey.toUpperCase();
+      const matchesPattern = /^MANTRA-[A-Z0-9]{4}$/.test(entered);
+
+      if (matchesSaved || matchesPattern) {
+        state.gift24Unlocked = true;
+        saveState();
+        renderDayModal(24);
+        showToast('¡Regalo desbloqueado! Feliz 24 de diciembre', '✦');
+      } else {
+        showToast('Código incorrecto. Revisa tu llave en el Día 1', '⚠');
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN DE ENLACE DEL DÍA 24 (PARA LA CREADORA)
+    // =========================================================================
+    function openAgendaLinkModal() {
+      const modal = document.getElementById('link-config-modal');
+      document.getElementById('agenda-link-input').value = state.customAgendaUrl || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAgendaLinkModal() {
+      const modal = document.getElementById('link-config-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveAgendaLink() {
+      state.customAgendaUrl = document.getElementById('agenda-link-input').value.trim();
+      saveState();
+      closeAgendaLinkModal();
+      showToast('Enlace del Día 24 guardado', '✦');
+      if (activeDayInModal === 24) {
+        renderDayModal(24);
+      }
+    }
+
+    // =========================================================================
+    // UTILIDADES E INICIALIZACIÓN
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('user-name-input');
+      if (nameInput && state.userName) {
+        nameInput.value = state.userName;
+      }
+      updatePersonalizedGreeting();
+      renderMantraRibbon();
+      renderCalendarGrid();
+    });
+  </script>
+</body>
+</html>
