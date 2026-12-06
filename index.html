@@ -262,23 +262,42 @@
       <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4"></div>
     </section>
 
-    <!-- NOTA DE GUARDADO PRIVADO Y SPOTIFY -->
-    <section class="mt-10 bg-piedra/65 border border-borde rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <!-- GUARDADO PRIVADO, DESCARGAS Y SPOTIFY -->
+    <section class="mt-10 bg-piedra/65 border border-borde rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
       <div>
         <h3 class="font-editorial text-xl font-semibold text-espresso">Tu refugio guardado en este dispositivo</h3>
         <p class="text-xs text-espressoSuave mt-0.5 leading-relaxed">
-          Tus respuestas, tu nombre, tu mantra y tu código llave se guardan automáticamente en este navegador. Tip: guarda esta página en la pantalla de inicio de tu celular para volver cada día.
+          Tus respuestas, tu nombre, tu mantra y tu código llave se guardan automáticamente en este navegador. Descarga tus tareas o todo tu diario cuando quieras.
         </p>
       </div>
-      <a
-        href="https://open.spotify.com/search/Por%20suerte%20me%20tengo%20a%20m%C3%AD"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium transition shadow-2xs"
-      >
-        <span class="w-2 h-2 rounded-full bg-dorado"></span>
-        <span>Escuchar en Spotify ↗</span>
-      </a>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          onclick="downloadTasksTxt()"
+          class="px-4 py-2.5 rounded-full bg-crema border border-borde hover:border-vino text-espresso text-xs font-medium transition cursor-pointer"
+        >
+          Descargar tareas (.txt)
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadFullAdvientoTxt()"
+          class="px-4 py-2.5 rounded-full bg-crema border border-borde hover:border-vino text-espresso text-xs font-medium transition cursor-pointer"
+        >
+          Descargar todo (.txt)
+        </button>
+
+        <a
+          href="https://open.spotify.com/search/Por%20suerte%20me%20tengo%20a%20m%C3%AD"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium transition shadow-2xs"
+        >
+          <span class="w-2 h-2 rounded-full bg-dorado"></span>
+          <span>Escuchar en Spotify ↗</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -786,12 +805,6 @@
       }
     }
 
-    /**
-     * Desbloqueo estricto por fecha real en Diciembre 2026:
-     * - Si es diciembre de 2026: abre del Día 1 hasta el día actual del mes (máx. 24).
-     * - Si es después de diciembre de 2026: abre todos.
-     * - Si es antes de diciembre de 2026: solo abre el Día 1.
-     */
     function getMaxUnlockedDayByDate() {
       const now = new Date();
       const year = now.getFullYear();
@@ -1076,7 +1089,7 @@
               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs sm:text-sm font-medium shadow-xs transition"
             >
               <span>✦</span>
-              <span>${hasKey ? 'Actualizar mantra y ver mi código' : 'Activar mi mantra y revelar mi código'}</span>
+              <span>${hasKey ? 'Actualizar mantra' : 'Activar mi mantra y revelar mi código'}</span>
             </button>
           </div>
 
@@ -1612,275 +1625,112 @@
       saveState();
     }
 
-    function copyTextValue(elementId, toastMsg) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      navigator.clipboard?.writeText(el.value || '');
-      showToast(toastMsg, '✦');
-    }
-
-    function downloadAreaTxt(elementId, filename, header) {
-      const el = document.getElementById(elementId);
-      const text = el ? el.value : '';
-      const blob = new Blob([`${header}\n\n${text}`], { type: 'text/plain;charset=utf-8' });
+    function triggerTxtDownload(filename, content, toastMsg) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = filename;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`Descargando ${filename}`, '✦');
+      showToast(toastMsg, '✦');
     }
 
-    async function downloadVisionBoardAndLetter() {
-      const letterEl = document.getElementById('letter-2027-area');
-      const letterText = letterEl ? letterEl.value : (state.notes[22] || '');
-      const vb = ensureVbArray();
+    function downloadTasksTxt() {
+      const name = getCleanName() || 'Sin nombre';
+      const taskDays = ADVENT_DAYS.filter((d) =>
+        ['challenge', 'podcastChallenge', 'podcastNoteChallenge', 'toast23'].includes(d.type)
+      );
 
-      const vbLines = vb.map((v, i) => `Foto #${i + 1}: ${v.label || '(sin etiqueta)'}`).join('\n');
-      const blob = new Blob([`CARTA A 2027\n\n${letterText}\n\n--- MINI VISION BOARD (3 FOTOS) ---\n${vbLines}`], {
-        type: 'text/plain;charset=utf-8',
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Carta_a_2027_y_Vision_Board.txt';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const lines = [
+        'POR SUERTE ME TENGO A MÍ — ADVIENTO 2026',
+        'RESUMEN DE TAREAS Y RETOS',
+        '========================================',
+        `Nombre: ${name}`,
+        `Fecha de exportación: ${new Date().toLocaleDateString('es-MX')}`,
+        '',
+      ];
 
-      const canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 500;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#F4F1EC';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#2A211F';
-      ctx.font = 'bold 28px Georgia, serif';
-      ctx.fillText('Mini Vision Board 2027 • Por suerte me tengo a mí', 36, 46);
-
-      const slotW = 360;
-      const slotH = 340;
-      const gap = 24;
-
-      const loadImage = (src) => new Promise((resolve) => {
-        if (!src) return resolve(null);
-        const im = new Image();
-        im.crossOrigin = 'anonymous';
-        im.onload = () => resolve(im);
-        im.onerror = () => resolve(null);
-        im.src = src;
+      taskDays.forEach((d) => {
+        const done = Boolean(state.completedChallenges?.[d.day]);
+        const note = (state.notes?.[d.day] || '').trim();
+        lines.push(`[${done ? 'x' : ' '}] Día ${String(d.day).padStart(2, '0')} — ${d.title}`);
+        if (note) {
+          lines.push(`    Nota: ${note}`);
+        }
+        lines.push('');
       });
 
-      for (let i = 0; i < 3; i++) {
-        const x = 36 + i * (slotW + gap);
-        const y = 72;
-        const slot = vb[i] || {};
-        const src = slot.photo || slot.photoUrl || '';
+      triggerTxtDownload('Mis_Tareas_Adviento_2026.txt', lines.join('\n'), 'Descargando resumen de tareas');
+    }
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(x, y, slotW, slotH + 56);
-        ctx.strokeStyle = '#DDD6CC';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x, y, slotW, slotH + 56);
+    function downloadFullAdvientoTxt() {
+      const name = getCleanName() || 'Sin nombre';
+      const extraData = state.extraData || {};
 
-        const loaded = await loadImage(src);
-        if (loaded) {
-          ctx.drawImage(loaded, x + 10, y + 10, slotW - 20, slotH - 12);
-        } else {
-          ctx.fillStyle = '#E7E1D8';
-          ctx.fillRect(x + 10, y + 10, slotW - 20, slotH - 12);
-          ctx.fillStyle = '#6E5D59';
-          ctx.font = '16px sans-serif';
-          ctx.fillText(`Foto #${i + 1}`, x + 150, y + 175);
+      const lines = [
+        'POR SUERTE ME TENGO A MÍ — ADVIENTO 2026',
+        'MI DIARIO COMPLETO DE 24 DÍAS',
+        '========================================',
+        `Nombre: ${name}`,
+        `Mantra de diciembre: ${state.mantraText || '(No activado)'}`,
+        `Código Llave (24 Dic): ${state.mantraKey || '(No generado)'}`,
+        `Ventanas abiertas: ${state.openedDays.length} de 24`,
+        `Regalo Día 24 desbloqueado: ${state.gift24Unlocked ? 'Sí' : 'No'}`,
+        `Fecha de exportación: ${new Date().toLocaleDateString('es-MX')}`,
+        '',
+      ];
+
+      ADVENT_DAYS.forEach((d) => {
+        const ex = extraData[d.day] || {};
+        const note = (state.notes?.[d.day] || '').trim();
+        const isTask = ['challenge', 'podcastChallenge', 'podcastNoteChallenge', 'toast23'].includes(d.type);
+        const done = Boolean(state.completedChallenges?.[d.day]);
+
+        lines.push('----------------------------------------');
+        lines.push(`DÍA ${String(d.day).padStart(2, '0')} (${d.day} de diciembre) — ${d.title}`);
+        lines.push(`Categoría: ${d.categoryLabel}`);
+
+        if (isTask) {
+          lines.push(`Estado del reto: ${done ? 'Completado' : 'Pendiente'}`);
         }
 
-        ctx.fillStyle = '#581212';
-        ctx.font = '600 16px sans-serif';
-        ctx.fillText((slot.label || `Meta o sentimiento #${i + 1}`).slice(0, 36), x + 14, y + slotH + 34);
-      }
+        if (d.day === 1 && state.mantraText) {
+          lines.push(`Mantra elegido: “${state.mantraText}”`);
+        }
 
-      const imgLink = document.createElement('a');
-      imgLink.download = 'Mini_Vision_Board_2027.png';
-      imgLink.href = canvas.toDataURL('image/png');
-      imgLink.click();
+        if (d.type === 'audit2026') {
+          if (ex.q1) lines.push(`${d.q1}: ${ex.q1}`);
+          if (ex.q2) lines.push(`${d.q2}: ${ex.q2}`);
+          if (ex.q3) lines.push(`${d.q3}: ${ex.q3}`);
+        }
 
-      showToast('Descargando carta (.txt) y Vision Board (.png)', '✦');
-    }
+        if (d.type === 'twoItems') {
+          if (ex.item1) lines.push(`Conserva #1: ${ex.item1}`);
+          if (ex.item2) lines.push(`Conserva #2: ${ex.item2}`);
+        }
 
-    function navigateModal(offset) {
-      if (!activeDayInModal) return;
-      const targetDay = activeDayInModal + offset;
-      if (targetDay >= 1 && targetDay <= 24 && isDayUnlocked(targetDay)) {
-        handleOpenDay(targetDay);
-      }
-    }
+        if (d.type === 'memory') {
+          if (ex.memoryText) lines.push(`Recuerdo: ${ex.memoryText}`);
+          if (ex.gratitudeText) lines.push(`Gratitud del recuerdo: ${ex.gratitudeText}`);
+        }
 
-    function closeDayModal() {
-      const modal = document.getElementById('day-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      activeDayInModal = null;
-    }
+        if (d.type === 'compass') {
+          const words = [ex.w1, ex.w2, ex.w3].filter(Boolean).join(', ');
+          if (words) lines.push(`3 palabras para 2027: ${words}`);
+        }
 
-    function handleModalBackdropClick(event) {
-      if (event.target.id === 'day-modal') {
-        closeDayModal();
-      }
-    }
+        if (d.type === 'musicMemory' && ex.song) {
+          lines.push(`Canción de 2026: ${ex.song}`);
+        }
 
-    function applyMantraSuggestion(text) {
-      const input = document.getElementById('mantra-input');
-      if (input) {
-        input.value = text;
-        input.focus();
-      }
-    }
+        if (d.type === 'visionLetterBoard' && Array.isArray(ex.vb)) {
+          ex.vb.forEach((slot, idx) => {
+            if (slot?.label) {
+              lines.push(`Vision Board Foto #${idx + 1}: ${slot.label}`);
+            }
+          });
+        }
 
-    function generateNumericMantraKey() {
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      return `MANTRA-${randomNum}`;
-    }
-
-    function activateMantraAndGenerateKey() {
-      const input = document.getElementById('mantra-input');
-      if (!input) return;
-      const text = input.value.trim();
-      if (!text) {
-        showToast('Escribe o elige una frase para activar tu mantra', '✎');
-        input.focus();
-        return;
-      }
-
-      state.mantraText = text;
-      if (!state.mantraKey) {
-        state.mantraKey = generateNumericMantraKey();
-      }
-      saveState();
-      renderMantraRibbon();
-      renderDayModal(1);
-      showToast('Mantra activado y código llave revelado', '✦');
-    }
-
-    function copyMantraKey() {
-      if (!state.mantraKey) return;
-      const helper = document.createElement('textarea');
-      helper.value = state.mantraKey;
-      document.body.appendChild(helper);
-      helper.select();
-      try {
-        document.execCommand('copy');
-        showToast(`Código ${state.mantraKey} copiado`, '✦');
-      } catch (e) {
-        showToast('Copia el código mostrado en pantalla', '✎');
-      }
-      document.body.removeChild(helper);
-    }
-
-    function renderMantraRibbon() {
-      const ribbon = document.getElementById('mantra-ribbon');
-      if (!ribbon) return;
-
-      if (state.mantraText && state.mantraKey) {
-        document.getElementById('ribbon-mantra-text').textContent = `“${state.mantraText}”`;
-        document.getElementById('ribbon-mantra-code').textContent = state.mantraKey;
-        ribbon.classList.remove('hidden');
-      } else {
-        ribbon.classList.add('hidden');
-      }
-    }
-
-    function toggleChallengeState(dayNum) {
-      state.completedChallenges[dayNum] = !state.completedChallenges[dayNum];
-      saveState();
-      renderDayModal(dayNum);
-      if (state.completedChallenges[dayNum]) {
-        showToast('Reto completado • Espacio liberado', '✦');
-      }
-    }
-
-    function saveNoteForDay(dayNum, value) {
-      state.notes[dayNum] = value;
-      saveState();
-    }
-
-    function autofillAndUnlockDay24() {
-      const input = document.getElementById('day24-key-input');
-      if (input && state.mantraKey) {
-        input.value = state.mantraKey;
-        validateAndUnlockDay24();
-      }
-    }
-
-    function validateAndUnlockDay24() {
-      const input = document.getElementById('day24-key-input');
-      if (!input) return;
-      const entered = input.value.trim().toUpperCase();
-
-      if (!entered) {
-        showToast('Ingresa tu Código Llave del Día 1', '🔒');
-        input.focus();
-        return;
-      }
-
-      const matchesSaved = state.mantraKey && entered === state.mantraKey.toUpperCase();
-      const matchesPattern = /^MANTRA-[A-Z0-9]{4}$/.test(entered);
-
-      if (matchesSaved || matchesPattern) {
-        state.gift24Unlocked = true;
-        saveState();
-        renderDayModal(24);
-        showToast('¡Regalo desbloqueado! Feliz 24 de diciembre', '✦');
-      } else {
-        showToast('Código incorrecto. Revisa tu llave en el Día 1', '⚠');
-      }
-    }
-
-    function openAgendaLinkModal() {
-      const modal = document.getElementById('link-config-modal');
-      document.getElementById('agenda-link-input').value = state.customAgendaUrl || '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAgendaLinkModal() {
-      const modal = document.getElementById('link-config-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveAgendaLink() {
-      state.customAgendaUrl = document.getElementById('agenda-link-input').value.trim();
-      saveState();
-      closeAgendaLinkModal();
-      showToast('Enlace del Día 24 guardado', '✦');
-      if (activeDayInModal === 24) {
-        renderDayModal(24);
-      }
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      creatorMode = isCreatorUrlParamPresent();
-      syncCreatorBanner();
-
-      const nameInput = document.getElementById('user-name-input');
-      if (nameInput && state.userName) {
-        nameInput.value = state.userName;
-      }
-      updatePersonalizedGreeting();
-      renderMantraRibbon();
-      renderCalendarGrid();
-    });
-  </script>
-</body>
-</html>
+        if (note) {
+          lines
