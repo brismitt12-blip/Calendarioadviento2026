@@ -206,7 +206,7 @@
     <div class="bg-crema border border-borde rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
       <span class="text-xs uppercase tracking-widest text-vino font-semibold">Configuración de Creadora</span>
       <h3 class="font-editorial text-2xl font-semibold text-espresso mt-1 mb-2">Enlace del Regalo Final (Día 24)</h3>
-      <input id="agenda-link-input" type="url" placeholder="./agenda-2027.html" class="w-full bg-piedra/50 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso mb-4" />
+      <input id="agenda-link-input" type="url" placeholder="./agenda-2027_2.html" class="w-full bg-piedra/50 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso mb-4" />
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeAgendaLinkModal()" class="px-4 py-2 rounded-full text-xs text-muted">Cancelar</button>
         <button type="button" onclick="saveAgendaLink()" class="px-5 py-2 rounded-full bg-vino text-crema text-xs font-medium">Guardar enlace</button>
@@ -215,7 +215,7 @@
   </div>
 
   <script>
-    const DEFAULT_AGENDA_URL = 'agenda-2027.html';
+    const DEFAULT_AGENDA_URL = './agenda-2027_2.html';
     const STORAGE_KEY = 'psmtam_adviento_2026_state';
     const NAME_STORAGE_KEY = 'pstm_adviento_nombre';
     const CREATOR_QUERY_KEY = 'creadora';
@@ -228,7 +228,7 @@
       if (day === 21) return { day, type: 'letter2026', categoryLabel: 'CIERRE Y GRATITUD', title: 'Carta a 2026: gracias por lo vivido', reflection: 'Escríbele a 2026 para cerrar el ciclo.' };
       if (day === 22) return { day, type: 'visionLetterBoard', categoryLabel: 'APERTURA 2027', title: 'Carta a 2027 y tu mini Vision Board', reflection: 'Escríbele a 2027 y agrega tus 3 fotos.', podcastTitle: 'Episodio especial 2027', podcastUrl: 'https://open.spotify.com/episode/4lxtqVrWdz44YGsGZqTb2A' };
       if (day === 23) return { day, type: 'toast23', categoryLabel: 'DESCANSO', title: 'Un brindis silencioso contigo', reflection: 'Celebra tu recorrido y descansa.', prompt: 'Anota una frase de gratitud.' };
-      if (day === 24) return { day, type: 'gift24', categoryLabel: 'NOCHEBUENA', title: 'Tu Ritual & Agenda Digital 2027', reflection: 'Ingresa tu código llave del Día 1 para abrir tu agenda 2027.' };
+      if (day === 24) return { day, type: 'gift24', categoryLabel: 'NOCHEBUENA', title: 'Tu Ritual & Agenda Digital 2027', reflection: 'Abre tu agenda digital interactiva para 2027.' };
       const isChallenge = [2, 6, 15, 16, 17].includes(day);
       return {
         day,
@@ -367,7 +367,8 @@
       if (item.type === 'mantra1') {
         body += `<input id="mantra-input" type="text" value="${escapeHtml(state.mantraText)}" placeholder="Escribe tu mantra..." class="w-full bg-piedra/50 border border-borde rounded-xl px-4 py-3 text-sm" /><button type="button" onclick="activateMantraAndGenerateKey()" class="w-full px-5 py-3 rounded-full bg-vino text-crema text-xs font-medium cursor-pointer">Activar mantra y llave</button>${state.mantraKey ? `<div class="bg-vino text-crema rounded-2xl p-4 text-center"><code class="font-mono font-bold">${escapeHtml(state.mantraKey)}</code></div>` : ''}`;
       } else if (item.type === 'gift24') {
-        const href = state.customAgendaUrl.trim() || DEFAULT_AGENDA_URL;
+        const rawHref = (state.customAgendaUrl || '').trim() || DEFAULT_AGENDA_URL;
+        const href = rawHref.startsWith('http') || rawHref.startsWith('./') || rawHref.startsWith('/') ? rawHref : `./${rawHref}`;
         body += `<div class="bg-vino text-crema rounded-3xl p-6 text-center space-y-4"><a href="${escapeHtml(href)}" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-crema text-vino text-sm font-semibold">Abrir Agenda 2027 →</a></div>`;
       } else {
         body += `<textarea rows="4" oninput="saveNoteForDay(${dayNum}, this.value)" placeholder="Escribe aquí..." class="w-full bg-piedra/50 border border-borde rounded-xl p-3.5 text-sm">${escapeHtml(state.notes[dayNum] || '')}</textarea>`;
