@@ -47,21 +47,10 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
-    h1, h2, h3, .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .door-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .door-card:hover {
-      transform: translateY(-2px);
-    }
-
-    input[type="text"]:focus,
-    input[type="url"]:focus,
-    textarea:focus {
+    h1, h2, h3, .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .door-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .door-card:hover { transform: translateY(-2px); }
+    input[type="text"]:focus, input[type="url"]:focus, textarea:focus {
       outline: none;
       border-color: #581212;
       box-shadow: 0 0 0 3px rgba(88, 18, 18, 0.14);
@@ -70,7 +59,6 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-vino/15 selection:text-espresso">
 
-  <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-vinoHover text-crema px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm flex items-center gap-2.5 border border-dorado/30">
       <span id="toast-icon" class="text-dorado">✦</span>
@@ -78,45 +66,33 @@
     </div>
   </div>
 
-  <!-- BANNER MODO CREADORA -->
   <div id="creator-banner" class="hidden bg-vinoHover text-crema px-4 py-2.5 text-xs border-b border-dorado/30">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="px-2.5 py-0.5 rounded-full bg-dorado text-espresso font-semibold text-[10px] uppercase tracking-wider">
-          Modo Creadora
-        </span>
+        <span class="px-2.5 py-0.5 rounded-full bg-dorado text-espresso font-semibold text-[10px] uppercase tracking-wider">Modo Creadora</span>
         <span>Todas las ventanas abiertas para revisión.</span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openAgendaLinkModal()" class="px-3 py-1 rounded-full bg-crema/10 hover:bg-crema/20 text-crema border border-crema/25 transition">
-          Link Día 24
-        </button>
-        <button type="button" onclick="toggleCreatorMode()" class="px-3 py-1 rounded-full bg-crema hover:bg-piedra text-vino font-semibold transition">
-          Salir
-        </button>
+        <button type="button" onclick="openAgendaLinkModal()" class="px-3 py-1 rounded-full bg-crema/10 hover:bg-crema/20 text-crema border border-crema/25 transition">Link Día 24</button>
+        <button type="button" onclick="toggleCreatorMode()" class="px-3 py-1 rounded-full bg-crema hover:bg-piedra text-vino font-semibold transition">Salir</button>
       </div>
     </div>
   </div>
 
-  <!-- CABECERA -->
   <header class="sticky top-0 z-30 bg-crema/95 backdrop-blur-md border-b border-borde">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <div>
-        <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-vino font-semibold">
-          POR SUERTE ME TENGO A MÍ
-        </span>
-        <h1 class="font-editorial text-xl sm:text-2xl font-semibold text-espresso leading-tight">
-          Adviento 2026 • <span class="italic font-normal text-vino">24 días para volver a ti</span>
+      <div class="min-w-0">
+        <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-vino font-semibold">POR SUERTE ME TENGO A MÍ</span>
+        <h1 class="font-editorial text-lg sm:text-2xl font-semibold text-espresso leading-tight">
+          Adviento 2026 • <span class="italic font-normal text-vino whitespace-nowrap">24 días para volver a ti</span>
         </h1>
       </div>
-
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-piedra/80 border border-borde text-xs text-espressoSuave font-medium">
+      <span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-piedra/80 border border-borde text-xs text-espressoSuave font-medium">
         <span class="text-vino">✦</span>
-        <span id="header-progress-text">0 / 24 abiertas</span>
+        <span id="header-progress-text">0/24</span>
       </span>
     </div>
 
-    <!-- CINTA DEL MANTRA -->
     <div id="mantra-ribbon" class="hidden bg-vino text-crema border-t border-vinoHover px-4 sm:px-6 py-2">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
@@ -125,11 +101,8 @@
           <span id="ribbon-mantra-text" class="font-editorial italic text-sm sm:text-base text-crema truncate"></span>
         </div>
         <div class="flex items-center gap-2 ml-auto">
-          <span class="text-[10px] uppercase tracking-wider text-piedra/85 hidden sm:inline">Llave 24 Dic:</span>
           <code id="ribbon-mantra-code" class="px-2.5 py-0.5 rounded-full bg-crema text-vino font-mono font-semibold text-[11px]"></code>
-          <button type="button" onclick="copyMantraKey()" class="px-2.5 py-0.5 rounded-full bg-dorado/25 hover:bg-dorado/40 text-crema text-[11px] border border-dorado/40 transition">
-            Copiar
-          </button>
+          <button type="button" onclick="copyMantraKey()" class="px-2.5 py-0.5 rounded-full bg-dorado/25 hover:bg-dorado/40 text-crema text-[11px] border border-dorado/40 transition">Copiar</button>
         </div>
       </div>
     </div>
@@ -139,7 +112,6 @@
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
     <section class="bg-piedra/75 border border-borde rounded-3xl p-6 sm:p-8 mb-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -159,19 +131,10 @@
         <div class="lg:col-span-5 space-y-3">
           <div class="bg-crema border border-borde rounded-2xl p-4">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label for="user-name-input" class="text-xs uppercase tracking-widest text-vino font-semibold">
-                Personaliza tu espacio
-              </label>
+              <label for="user-name-input" class="text-xs uppercase tracking-widest text-vino font-semibold">Personaliza tu espacio</label>
               <span id="name-saved-badge" class="text-[11px] text-muted">Guardado automático</span>
             </div>
-            <input
-              id="user-name-input"
-              type="text"
-              maxlength="40"
-              placeholder="¿Cómo te llamas?"
-              oninput="handleNameInput(this.value)"
-              class="w-full bg-piedra/40 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-muted/65"
-            />
+            <input id="user-name-input" type="text" maxlength="40" placeholder="¿Cómo te llamas?" oninput="handleNameInput(this.value)" class="w-full bg-piedra/40 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso placeholder:text-muted/65" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -181,19 +144,17 @@
             </div>
             <div class="bg-crema border border-borde rounded-2xl px-4 py-3">
               <span class="block text-[10px] uppercase tracking-wider text-muted">Hoy en calendario</span>
-              <span id="date-status-text" class="font-editorial text-xl font-semibold text-vino">1 de Diciembre</span>
+              <span id="date-status-text" class="font-editorial text-xl font-semibold text-vino">25 de Diciembre</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CUADRÍCULA DE LAS 24 VENTANAS -->
     <section aria-label="Calendario de Adviento de 24 días">
       <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4"></div>
     </section>
 
-    <!-- SECCIÓN DE DESCARGAS Y SPOTIFY -->
     <section class="mt-10 bg-piedra/65 border border-borde rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
       <div>
         <h3 class="font-editorial text-xl font-semibold text-espresso">Descargas y guardado en tu dispositivo</h3>
@@ -203,28 +164,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-        <button
-          type="button"
-          onclick="downloadWritingAndPhotoTasks()"
-          class="px-4 py-2.5 rounded-full bg-crema border border-borde hover:border-vino text-espresso text-xs font-medium transition cursor-pointer"
-        >
+        <button type="button" onclick="downloadWritingAndPhotoTasks()" class="px-4 py-2.5 rounded-full bg-crema border border-borde hover:border-vino text-espresso text-xs font-medium transition cursor-pointer">
           Descargar tareas (escribir y fotos)
         </button>
-
-        <button
-          type="button"
-          onclick="downloadAllDays()"
-          class="px-4 py-2.5 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium transition cursor-pointer shadow-2xs"
-        >
+        <button type="button" onclick="downloadAllDays()" class="px-4 py-2.5 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium transition cursor-pointer shadow-2xs">
           Descargar todos los días
         </button>
-
-        <a
-          href="https://open.spotify.com/search/Por%20suerte%20me%20tengo%20a%20m%C3%AD"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-piedra border border-borde hover:border-vino text-espresso text-xs font-medium transition"
-        >
+        <a href="https://open.spotify.com/search/Por%20suerte%20me%20tengo%20a%20m%C3%AD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-piedra border border-borde hover:border-vino text-espresso text-xs font-medium transition">
           <span class="w-2 h-2 rounded-full bg-dorado"></span>
           <span>Spotify ↗</span>
         </a>
@@ -233,534 +179,30 @@
   </main>
 
   <footer class="border-t border-borde bg-piedra/50 py-6 px-4 sm:px-6 mt-10">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>
-        <p class="font-editorial text-lg font-semibold text-espresso">Por suerte me tengo a mí</p>
-        <p class="text-xs text-muted">Adviento 2026 • <span class="italic">24 días para volver a ti.</span></p>
-      </div>
+    <div class="max-w-5xl mx-auto">
+      <p class="font-editorial text-lg font-semibold text-espresso">Por suerte me tengo a mí</p>
+      <p class="text-xs text-muted">Adviento 2026 • <span class="italic">24 días para volver a ti.</span></p>
     </div>
   </footer>
 
-  <!-- MODAL DE DÍA -->
-  <div
-    id="day-modal"
-    class="fixed inset-0 z-40 bg-espresso/55 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto"
-    onclick="handleModalBackdropClick(event)"
-  >
-    <div
-      class="bg-crema border border-borde rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-auto"
-      onclick="event.stopPropagation()"
-    >
-      <button
-        type="button"
-        onclick="closeDayModal()"
-        aria-label="Cerrar ventana"
-        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-piedra hover:bg-vino hover:text-crema text-espresso flex items-center justify-center text-sm transition cursor-pointer"
-      >
-        ✕
-      </button>
-
+  <div id="day-modal" class="fixed inset-0 z-40 bg-espresso/55 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto" onclick="handleModalBackdropClick(event)">
+    <div class="bg-crema border border-borde rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-auto" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeDayModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-piedra hover:bg-vino hover:text-crema text-espresso flex items-center justify-center text-sm transition cursor-pointer">✕</button>
       <div class="flex flex-wrap items-center gap-2.5 mb-3 pr-10">
-        <span id="modal-day-pill" class="px-3 py-1 rounded-full bg-vino text-crema text-xs font-medium">
-          Día 01 • 1 de Diciembre
-        </span>
-        <span id="modal-category-label" class="text-[11px] uppercase tracking-widest text-vino font-semibold">
-          Ritual de Apertura
-        </span>
+        <span id="modal-day-pill" class="px-3 py-1 rounded-full bg-vino text-crema text-xs font-medium">Día 01</span>
+        <span id="modal-category-label" class="text-[11px] uppercase tracking-widest text-vino font-semibold"></span>
       </div>
-
-      <h2 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight mb-4">
-        Título
-      </h2>
-
+      <h2 id="modal-title" class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight mb-4"></h2>
       <div id="modal-content" class="space-y-5"></div>
-
       <div class="mt-7 pt-5 border-t border-borde flex items-center justify-between gap-2">
-        <button
-          id="modal-prev-btn"
-          type="button"
-          onclick="navigateModal(-1)"
-          class="px-3.5 py-2 rounded-full border border-borde text-xs text-espressoSuave hover:text-vino hover:border-vino transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-        >
-          ← Día anterior
-        </button>
-
-        <span class="text-[11px] text-muted flex items-center gap-1">
-          <span class="text-vino">✓</span>
-          <span>Guardado automáticamente</span>
-        </span>
-
-        <button
-          id="modal-next-btn"
-          type="button"
-          onclick="navigateModal(1)"
-          class="px-3.5 py-2 rounded-full border border-borde text-xs text-espressoSuave hover:text-vino hover:border-vino transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-        >
-          Siguiente día →
-        </button>
+        <button id="modal-prev-btn" type="button" onclick="navigateModal(-1)" class="px-3.5 py-2 rounded-full border border-borde text-xs text-espressoSuave hover:text-vino hover:border-vino transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer">← Día anterior</button>
+        <span class="text-[11px] text-muted">✓ Guardado automáticamente</span>
+        <button id="modal-next-btn" type="button" onclick="navigateModal(1)" class="px-3.5 py-2 rounded-full border border-borde text-xs text-espressoSuave hover:text-vino hover:border-vino transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer">Siguiente día →</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LINK DÍA 24 -->
-  <div
-    id="link-config-modal"
-    class="fixed inset-0 z-50 bg-espresso/55 backdrop-blur-xs hidden items-center justify-center p-4"
-    onclick="closeAgendaLinkModal()"
-  >
+  <div id="link-config-modal" class="fixed inset-0 z-50 bg-espresso/55 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeAgendaLinkModal()">
     <div class="bg-crema border border-borde rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
       <span class="text-xs uppercase tracking-widest text-vino font-semibold">Configuración de Creadora</span>
-      <h3 class="font-editorial text-2xl font-semibold text-espresso mt-1 mb-2">Enlace del Regalo Final (Día 24)</h3>
-      <p class="text-xs text-espressoSuave leading-relaxed mb-4">
-        Define a qué URL llevará el regalo del 24 de diciembre (por defecto <code>agenda-2027.html</code>).
-      </p>
-      <input
-        id="agenda-link-input"
-        type="url"
-        placeholder="./agenda-2027.html"
-        class="w-full bg-piedra/50 border border-borde rounded-xl px-3.5 py-2.5 text-sm text-espresso mb-4"
-      />
-      <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeAgendaLinkModal()" class="px-4 py-2 rounded-full text-xs text-muted hover:text-espresso">
-          Cancelar
-        </button>
-        <button type="button" onclick="saveAgendaLink()" class="px-5 py-2 rounded-full bg-vino hover:bg-vinoHover text-crema text-xs font-medium">
-          Guardar enlace
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DEFAULT_AGENDA_URL = 'agenda-2027.html';
-    const STORAGE_KEY = 'psmtam_adviento_2026_state';
-    const NAME_STORAGE_KEY = 'pstm_adviento_nombre';
-    const CREATOR_QUERY_KEY = 'creadora';
-    const CREATOR_QUERY_VALUE = 'bris2026';
-
-    const ADVENT_DAYS = [
-      {
-        day: 1,
-        type: 'mantra1',
-        categoryLabel: 'RITUAL DE APERTURA',
-        title: 'Inaugura tu diciembre con un mantra',
-        reflection:
-          'Antes de que empiecen las prisas, los compromisos y el ruido de fin de año, regálate dos minutos para elegir la frase que te va a sostener durante estos 24 días. Cuando actives tu mantra, recibirás tu Código Llave personal: guarda este código, lo necesitarás el 24 de diciembre para abrir tu regalo final que te acompañará durante 2027.',
-        suggestions: [
-          'Elijo la calma antes que la prisa',
-          'Me hablo con la misma ternura que a quien más quiero',
-          'Suelto lo que no depende de mí',
-          'Por suerte me tengo a mí',
-        ],
-      },
-      {
-        day: 2,
-        type: 'challenge',
-        categoryLabel: 'LIMPIEZA DIGITAL',
-        title: 'Haz espacio en tu teléfono y en tu mente',
-        reflection:
-          'El desorden digital también pesa. Guardar cientos de capturas de pantalla viejas o seguir cuentas que te hacen compararte consume una energía mental que necesitas para ti.',
-        challengeTitle: 'RETO DE 5 MINUTOS',
-        challengeText:
-          'Abre tu galería y borra 20 fotos o capturas que ya no necesitas. Después, silencia o deja de seguir al menos 3 cuentas que no te aporten calma o inspiración.',
-      },
-      {
-        day: 3,
-        type: 'reflection',
-        categoryLabel: 'CÁPSULA DIARIA',
-        title: 'Honrar tus logros silenciosos',
-        reflection:
-          'No todos los avances hacen ruido. A veces sobrevivir a un mes difícil o mantenerte fiel a ti ya es un triunfo enorme.',
-        prompt: 'Un logro silencioso del que te sientes orgullosa/o este año...',
-      },
-      {
-        day: 4,
-        type: 'reflection',
-        categoryLabel: 'CÁPSULA DIARIA',
-        title: 'El arte de poner límites con amor',
-        reflection:
-          'Decir "no" a lo que te drena es decirte "sí" a tu descanso, a tu tiempo y a tu paz mental.',
-        prompt: '¿Qué límite te gustaría honrar esta semana?',
-      },
-      {
-        day: 5,
-        type: 'reflection',
-        categoryLabel: 'CÁPSULA DIARIA',
-        title: 'Gratitud que se comparte',
-        reflection:
-          'Piensa en alguien que haya hecho tu 2026 más ligero, aunque haya sido con una conversación, una risa o un pequeño gesto.',
-        prompt: '¿A quién te gustaría darle las gracias hoy? Escribe aquí tu nota.',
-      },
-      {
-        day: 6,
-        type: 'challenge',
-        categoryLabel: 'ORDEN Y CALMA',
-        title: 'Reseteo de un rincón en 3 minutos',
-        reflection:
-          'A veces el cansancio se acumula también en los pequeños espacios que vemos todos los días.',
-        challengeTitle: 'RETO DE 3 MINUTOS',
-        challengeText:
-          'Ordena en 3 minutos un espacio puntual (tu buró, escritorio, cajón o bolsa). Marca la casilla cuando esté hecho.',
-        optionalNotePrompt: 'Nota opcional: ¿qué rincón acomodaste?',
-      },
-      {
-        day: 7,
-        type: 'reflection',
-        categoryLabel: 'CÁPSULA DIARIA',
-        title: 'Semillas que sí crecieron',
-        reflection:
-          'Mira hacia atrás con compasión: ¿en qué aspecto sientes que creciste más durante este año?',
-        prompt: '¿Qué le dirías hoy a la persona que empezó este año sabiendo todo lo que ha vivido?',
-      },
-      {
-        day: 8,
-        type: 'reflection',
-        categoryLabel: 'APERTURA A 2027',
-        title: 'Hacer espacio físico para lo nuevo',
-        reflection:
-          'Abrirle puerta a lo nuevo empieza por hacer lugar real en tu entorno.',
-        prompt: '¿Qué espacio físico liberaste hoy —o te gustaría liberar— para hacer lugar a lo nuevo?',
-      },
-      {
-        day: 9,
-        type: 'audit2026',
-        categoryLabel: 'CIERRE DE CICLO',
-        title: 'Auditoría suave de 2026',
-        reflection:
-          'Una buena auditoría busca claridad para cerrar 2026 con gratitud y abrirle espacio a 2027.',
-        q1: '1) ¿Qué me sostuvo este año?',
-        q2: '2) ¿Qué me drenó o ya no quiero cargar?',
-        q3: '3) ¿Qué empiezo a abrir para 2027?',
-      },
-      {
-        day: 10,
-        type: 'reflection',
-        categoryLabel: 'CIERRE CON INTENCIÓN',
-        title: 'Carta a lo que ya cumplió su ciclo',
-        reflection:
-          'Despedir con gratitud una etapa permite reconocer lo que sí hiciste y entrar más liviana al siguiente tramo.',
-        prompt: 'Escribe unas líneas de despedida a aquello de este año que ya cumplió su ciclo.',
-      },
-      {
-        day: 11,
-        type: 'twoItems',
-        categoryLabel: 'PUENTE A 2027',
-        title: 'Lo que sí funcionó en 2026',
-        reflection:
-          'Identificar lo que sí te hizo bien te da un piso firme para arrancar 2027 con intención.',
-        item1Label: '1. Hábito, lugar, persona o rutina que quiero conservar en 2027',
-        item2Label: '2. Segundo hábito, lugar, persona o rutina que quiero conservar en 2027',
-      },
-      {
-        day: 12,
-        type: 'memory',
-        categoryLabel: 'MEMORIA Y GRATITUD',
-        title: 'Un recuerdo que guarda luz',
-        reflection:
-          'A veces una foto o un instante sencillo resume mejor cómo se sintió tu año.',
-        memoryPrompt: 'Tu recuerdo: escribe qué está pasando en ese momento o por qué quisiste traerlo hoy...',
-        gratitudePrompt: 'Algo que agradecer: de este recuerdo hoy agradezco...',
-      },
-      {
-        day: 13,
-        type: 'reflection',
-        categoryLabel: 'AMOR PROPIO Y LÍMITES',
-        title: 'Cuidar tu frontera energética',
-        reflection:
-          'Cuidar tu frontera energética es elegir conscientemente qué sí nutre tu paz.',
-        prompt: '¿Qué conversación, plan o tema decides hoy no alimentar porque te deja drenada?',
-      },
-      {
-        day: 14,
-        type: 'compass',
-        categoryLabel: 'PUENTE A 2027',
-        title: 'Tu brújula de 3 palabras para 2027',
-        reflection:
-          'Elegir tres palabras te da una brújula sencilla para tomar decisiones con calma en 2027.',
-        prompt: 'Elige tres palabras que describan cómo quieres sentirte en tu día a día en 2027 y por qué las eliges.',
-      },
-      {
-        day: 15,
-        type: 'podcastChallenge',
-        categoryLabel: 'RENOVACIÓN Y AMOR PROPIO',
-        title: 'Haz espacio en tu clóset (y deja de vivir mal)',
-        reflection:
-          'Cuidarte también empieza por soltar lo que ya no te queda o está desgastado.',
-        challengeText:
-          'Saca hoy al menos 3 prendas rotas, muy desgastadas o que ya no te queden. Marca la casilla cuando esté hecho.',
-        podcastTitle: 'Episodio: “Deja de vivir mal”',
-        podcastUrl: 'https://open.spotify.com/episode/4tNdripEHfZqtLNkZgj3va?si=s7L9tZz3SrOadgLVvrj5aQ&utm_source=copy-link',
-      },
-      {
-        day: 16,
-        type: 'podcastNoteChallenge',
-        categoryLabel: 'MANIFESTACIÓN E ILUSIÓN',
-        title: '¿Y si lo mejor todavía no pasa?',
-        reflection:
-          'Abrirte a la posibilidad de que lo mejor aún esté por llegar renueva la ilusión.',
-        challengeText:
-          'Pregúntate hoy: "¿y si lo mejor todavía no pasa?". Escribe en una línea qué buena noticia o etapa te gustaría recibir.',
-        linePrompt: 'Escribe en una línea qué buena noticia, momento o etapa te gustaría recibir:',
-        podcastTitle: 'Episodio: “¿Y si lo mejor todavía no pasa?”',
-        podcastUrl: 'https://open.spotify.com/episode/1oY6XGmFx3FqQ6wZaeAw8Z?si=RM0jNu1BTZKBSlKuuBRb4g&utm_source=copy-link',
-      },
-      {
-        day: 17,
-        type: 'challenge',
-        categoryLabel: 'MANIFESTACIÓN CON ACCIÓN',
-        title: 'Un paso chiquito hacia lo que estás llamando',
-        reflection:
-          'Una acción mínima y real honra lo que deseas cultivar para 2027.',
-        challengeTitle: 'PASO MÍNIMO HACIA 2027',
-        challengeText:
-          'Haz hoy una acción chiquita y concreta hacia algo que quieras ver crecer en 2027.',
-        optionalNotePrompt: 'Opcional: ¿cuál fue ese paso chiquito?',
-      },
-      {
-        day: 18,
-        type: 'musicMemory',
-        categoryLabel: 'MEMORIA VIVA',
-        title: 'La banda sonora de tu 2026',
-        reflection:
-          'Una canción puede guardar mejor un año entero que cualquier lista.',
-        prompt:
-          'Anota qué canción define tu 2026 y qué memoria o emoción despierta en ti hoy.',
-      },
-      {
-        day: 19,
-        type: 'reflection',
-        categoryLabel: 'SABIDURÍA Y CIERRE',
-        title: 'La lección que ya quedó clara (sin látigo)',
-        reflection:
-          'Reconocer lo que aprendiste con compasión te permite dejar el reproche atrás.',
-        prompt: 'Nombra un error, tropiezo o desgaste de 2026 que ya te dejó una lección clara.',
-      },
-      {
-        day: 20,
-        type: 'reflection',
-        categoryLabel: 'LIBERACIÓN Y CIERRE',
-        title: 'Lo que decido perdonar y dejar de arrastrar',
-        reflection:
-          'Dejar de cargar el peso en tu espalda te libera para no llevarlo a 2027.',
-        prompt: 'Escribe qué es lo que hoy decides perdonar y soltar para ya no arrastrarlo.',
-      },
-      {
-        day: 21,
-        type: 'letter2026',
-        categoryLabel: 'CIERRE Y GRATITUD',
-        title: 'Carta a 2026: gracias por lo vivido',
-        reflection:
-          'Un espacio para escribirle a 2026, agradecer lo vivido y cerrar el ciclo.',
-        guide: [
-          'Querido 2026: ¿cómo te despido hoy?',
-          'Lo que más agradezco de este año es...',
-          'Lo que me enseñaste sobre mí y sobre la vida es...',
-        ],
-      },
-      {
-        day: 22,
-        type: 'visionLetterBoard',
-        categoryLabel: 'APERTURA Y VISIÓN 2027',
-        title: 'Carta a 2027 y tu mini Vision Board',
-        reflection:
-          'Escríbele a 2027 y acompaña tu carta con un mini Vision Board de 3 fotos.',
-        podcastTitle: 'Episodio especial para abrir 2027',
-        podcastUrl: 'https://open.spotify.com/episode/4lxtqVrWdz44YGsGZqTb2A?si=rieGSK3IT8y43xrOs9UJjA&utm_source=copy-link',
-        guide: [
-          'Hola 2027: ¿desde qué lugar te recibo hoy?',
-          'Lo que me emociona construir, vivir o descubrir contigo es...',
-        ],
-      },
-      {
-        day: 23,
-        type: 'toast23',
-        categoryLabel: 'CIERRE CON AMOR Y DESCANSO',
-        title: 'Un brindis silencioso contigo',
-        reflection:
-          'Hoy es para agradecerte por haber llegado hasta aquí y regalarte descanso.',
-        prompt:
-          'Haz un brindis silencioso contigo y anota —si quieres— una frase de gratitud.',
-      },
-      {
-        day: 24,
-        type: 'gift24',
-        categoryLabel: 'EL GRAN REGALO • NOCHEBUENA',
-        title: 'Tu Ritual & Agenda Digital 2027',
-        reflection:
-          'Ingresa tu código llave del Día 1 para abrir tu regalo final que te acompañará durante 2027.',
-      },
-    ];
-
-    let state = loadState();
-    let creatorMode = isCreatorUrlParamPresent();
-    let activeDayInModal = null;
-    let toastTimer = null;
-
-    function isCreatorUrlParamPresent() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        return params.get(CREATOR_QUERY_KEY) === CREATOR_QUERY_VALUE;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function loadState() {
-      const savedName = localStorage.getItem(NAME_STORAGE_KEY) || '';
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return {
-          userName: savedName || parsed.userName || '',
-          openedDays: Array.isArray(parsed.openedDays) ? parsed.openedDays : [],
-          completedChallenges: parsed.completedChallenges || {},
-          notes: parsed.notes || {},
-          extraData: parsed.extraData || {},
-          mantraText: parsed.mantraText || '',
-          mantraKey: parsed.mantraKey || '',
-          gift24Unlocked: Boolean(parsed.gift24Unlocked),
-          customAgendaUrl: parsed.customAgendaUrl || '',
-        };
-      } catch (e) {
-        return {
-          userName: savedName,
-          openedDays: [],
-          completedChallenges: {},
-          notes: {},
-          extraData: {},
-          mantraText: '',
-          mantraKey: '',
-          gift24Unlocked: false,
-          customAgendaUrl: '',
-        };
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(NAME_STORAGE_KEY, state.userName || '');
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error(e);
-      }
-    }
-
-    function getExtra(dayNum) {
-      state.extraData = state.extraData || {};
-      state.extraData[dayNum] = state.extraData[dayNum] || {};
-      return state.extraData[dayNum];
-    }
-
-    function showToast(message, icon = '✦') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = message;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('translate-y-24', 'opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0');
-      }, 2800);
-    }
-
-    function handleNameInput(value) {
-      state.userName = value;
-      saveState();
-      updatePersonalizedGreeting();
-      document.getElementById('name-saved-badge').textContent = value.trim() ? 'Nombre guardado ✓' : 'Guardado automático';
-    }
-
-    function getCleanName() {
-      return (state.userName || '').trim();
-    }
-
-    function updatePersonalizedGreeting() {
-      const heading = document.getElementById('welcome-heading');
-      const name = getCleanName();
-      heading.innerHTML = name
-        ? `Hola, <span class="italic font-normal text-vino">${escapeHtml(name)}</span>, regálate dos minutos al día para volver a ti.`
-        : `Hola, regálate <span class="italic font-normal text-vino">dos minutos al día</span> para volver a ti.`;
-    }
-
-    function getMaxUnlockedDayByDate() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const dayOfMonth = now.getDate();
-
-      if (year === 2026 && month === 11) {
-        return Math.min(24, Math.max(1, dayOfMonth));
-      }
-      if (year > 2026) {
-        return 24;
-      }
-      return 1;
-    }
-
-    function isDayUnlocked(dayNum) {
-      if (creatorMode) return true;
-      return dayNum <= getMaxUnlockedDayByDate();
-    }
-
-    function toggleCreatorMode() {
-      creatorMode = !creatorMode;
-      document.getElementById('creator-banner').classList.toggle('hidden', !creatorMode);
-      renderCalendarGrid();
-    }
-
-    function renderCalendarGrid() {
-      const grid = document.getElementById('calendar-grid');
-      const maxDateDay = getMaxUnlockedDayByDate();
-      const openedCount = state.openedDays.length;
-
-      document.getElementById('progress-counter-text').textContent = `${openedCount} de 24 abiertas`;
-      document.getElementById('header-progress-text').textContent = `${openedCount} / 24 abiertas`;
-      document.getElementById('date-status-text').textContent = creatorMode ? 'Creadora (24)' : `${maxDateDay} de Diciembre`;
-      document.getElementById('progress-bar').style.width = `${Math.max(4, Math.round((openedCount / 24) * 100))}%`;
-
-      grid.innerHTML = ADVENT_DAYS.map((item) => {
-        const unlocked = isDayUnlocked(item.day);
-        const isOpened = state.openedDays.includes(item.day);
-        const isToday = !creatorMode && item.day === maxDateDay;
-        const isGift24 = item.day === 24;
-        const padded = String(item.day).padStart(2, '0');
-
-        if (!unlocked) {
-          return `
-            <button
-              type="button"
-              onclick="handleLockedClick(${item.day})"
-              class="door-card rounded-3xl border border-borde bg-piedra/75 p-4 sm:p-5 text-left flex flex-col justify-between min-h-[148px] opacity-90 hover:opacity-100 cursor-pointer"
-            >
-              <div class="flex items-center justify-between w-full">
-                <span class="font-editorial text-2xl sm:text-3xl font-semibold text-espressoSuave/80">${padded}</span>
-                <span class="w-7 h-7 rounded-full bg-crema border border-borde flex items-center justify-center text-muted">🔒</span>
-              </div>
-              <div class="mt-4">
-                <span class="block text-[10px] uppercase tracking-wider text-muted mb-0.5">${item.day} de diciembre</span>
-                <span class="block text-xs text-espressoSuave/80">Próximamente</span>
-              </div>
-            </button>
-          `;
-        }
-
-        if (isGift24) {
-          return `
-            <button
-              type="button"
-              onclick="handleOpenDay(${item.day})"
-              class="door-card rounded-3xl border border-vinoHover bg-vino hover:bg-vinoHover text-crema p-4 sm:p-5 text-left flex flex-col justify-between min-h-[148px] cursor-pointer shadow-md"
-            >
-              <div class="flex items-center justify-between w-full">
-                <span class="font-editorial text-2xl sm:text-3xl font-semibold text-crema">${padded}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-dorado text-espresso text-[10px] font-semibold uppercase tracking-wider">Regalo</span>
-              </div>
-              <div class="mt-4">
-                <span class="block text-[10px] uppercase tracking-wider text-piedra/90 font-semibold mb-1">✦ 24 de diciembre</span>
-                <p class="font-editorial italic text-base sm:text-lg font-medium text-crema leading-snug line-clamp-2">${escapeHtml(item.title)}</p>
-              </div>
-            </button>
-          `;
-        }
-
-        const surface = isOpened ? 'border-borde bg-crema hover:border-vino' : 'border-vino/60 bg-piedra/90 hover:border-vino';
-        return
+      <h3 class
